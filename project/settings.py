@@ -35,8 +35,6 @@ ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
 # ]
 
 
-import pymysql
-pymysql.install_as_MySQLdb()
 
 
 
