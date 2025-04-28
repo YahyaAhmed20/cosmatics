@@ -29,7 +29,7 @@ DEBUG = True
 # Debug
 
 # ALLOWED_HOSTS = ["*"]
-ALLOWED_HOSTS = ['.vercel.app']
+ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
 # CSRF_TRUSTED_ORIGINS = [
 #     "https://cosmatics-production.up.railway.app",
 # ]
@@ -248,7 +248,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 # شيلها عشان تشغل gmail علي python
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
+# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 # ,
 #         'SCOPE': ['profile', 'email'],
 #         'AUTH_PARAMS': {'access_type': 'online'},
