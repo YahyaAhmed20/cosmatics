@@ -238,8 +238,8 @@ EMAIL_PORT= 587
 
 
 # تحفه 
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
-ACCOUNT_EMAIL_VERIFICATION = "optional"
+# ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
+# ACCOUNT_EMAIL_VERIFICATION = "optional"
 SOCIALACCOUNT_QUERY_EMAIL = True
 
 SOCIALACCOUNT_PROVIDERS = {
@@ -248,9 +248,9 @@ SOCIALACCOUNT_PROVIDERS = {
             'client_id': '667352803940-n2mr6khev2m13givg06tiq6ii1ob3pvf.apps.googleusercontent.com',
             'secret': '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',
             'key': ''
-            },
-        'SCOPE': ['profile', 'email'],
-        'AUTH_PARAMS': {'access_type': 'online'},
+            }
+        # 'SCOPE': ['profile', 'email'],
+        # 'AUTH_PARAMS': {'access_type': 'online'},
         
     }
 }
