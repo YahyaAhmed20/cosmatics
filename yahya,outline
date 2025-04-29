@@ -34,10 +34,8 @@ https://cosmatics-production.up.railway.app/accounts/google/login/callback/
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 
 
-mariadb==1.1.12
+
 mysqlclient==2.2.7
-
-
 
 mariadb==1.1.12
 
