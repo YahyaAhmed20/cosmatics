@@ -300,7 +300,7 @@ section
 }
 .button_2 a
 {
-	color: #57ccc3;
+	color: #D4378F;
 }
 .button_2:hover
 {
@@ -360,7 +360,7 @@ section
 }
 .logo a > div:first-child span
 {
-	color: #57ccc3;
+	color: #D4378F;
 	margin-left: 7px;
 }
 .logo a > div:last-child
@@ -385,7 +385,7 @@ section
 .main_nav ul li a:hover,
 .main_nav ul li.active a
 {
-	color: #57ccc3;
+	color: #D4378F;
 }
 .main_nav ul li:not(:last-child)
 {
@@ -659,7 +659,7 @@ section
 .home_subtitle
 {
 	font-size: 30px;
-	color: #57ccc3;
+	color: #D4378F;
 	font-weight: 600;
 	line-height: 1.1;
 }
@@ -731,7 +731,7 @@ section
 {
 	font-size: 36px;
 	font-weight: 700;
-	color: #57ccc3;
+	color: #D4378F;
 	line-height: 0.75;
 }
 .milestone_text
@@ -1187,7 +1187,7 @@ section
 }
 .footer_logo a > div:first-child span
 {
-	color: #57ccc3;
+	color:#D4378F;
 	margin-left: 7px;
 }
 .footer_logo a > div:last-child
@@ -1252,7 +1252,7 @@ section
 {
 	font-size: 15px;
 	font-weight: 500;
-	color: #57ccc3;
+	color: #D4378F;
 }
 .location_text
 {
@@ -1307,5 +1307,5 @@ section
 }
 .footer_nav ul li a:hover
 {
-	color: #57ccc3;
+	color: #D4378F;
 }

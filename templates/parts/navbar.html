@@ -3,12 +3,10 @@
 <header class="header trans_400">
     <div class="header_content d-flex flex-row align-items-center justify-content-between trans_400">
 
-        <!-- Logo -->
         <div class="logo">
             <a href="/">
-                <div>Natour<span> Clinic </span></div>
-                <div></div>
-                
+                <img src="{% static 'images/logo1.jpg' %}" alt="Natour Clinic Logo" style="height: 50px; width: auto;">
+                <div style="color: #353535; font-size: 15px;">Natour<span style="color: #D4378F;"> Clinic </span></div>
             </a>
         </div>
 
@@ -156,7 +154,7 @@
                     </form>
                 {% else %}
                     <div class="d-grid gap-2">
-                        <a href="{% url 'account_login' %}" class="btn btn-success">{% trans 'Log in'%}</a>
+                        <a href="{% url 'account_login' %}" class="btn btn-success" >{% trans 'Log in'%}</a>
                         <a href="{% url 'account_signup' %}" class="btn btn-outline-primary">{% trans 'Sign Up' %}</a>
                     </div>
                 {% endif %}
@@ -167,6 +165,41 @@
 
 <!-- CSS for mobile menu -->
 <style>
+
+    .main_nav ul li.active a {
+        color: #D4378F !important;
+        border-bottom: 2px solid #D4378F;
+        padding-bottom: 3px;
+    }
+    
+    /* تنسيق عناصر القائمة النشطة في القائمة المحمولة */
+    .mobile-nav-menu li.active a {
+        color: #D4378F !important;
+        border-left: 3px solid #D4378F;
+    }
+    
+    /* إضافة تأثير عند تحويم المؤشر فوق روابط القائمة */
+    .main_nav ul li a:hover,
+    .mobile-nav-menu li a:hover {
+        color: #D4378F !important;
+        transition: color 0.3s ease;
+    }
+    
+    /* تنسيق إضافي للنافبار */
+    .main_nav ul li a:focus,
+    .main_nav ul li a:active {
+        color: #D4378F !important;
+        outline: none;
+    }
+    
+    /* تأثير النقر على عناصر القائمة */
+    .main_nav ul li a:active,
+    .mobile-nav-menu li a:active {
+        color: #D4378F !important;
+        transform: scale(0.98);
+        transition: transform 0.1s ease;
+    }
+
     /* Flag Icons */
     .flag-icon {
         width: 20px;
