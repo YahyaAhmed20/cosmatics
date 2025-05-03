@@ -124,9 +124,13 @@ Years of Experience">
                             <img src="{{ member.image.url }}" alt="{{ member.name }}" class="img-fluid">
                         </div>
                         <div class="team-social">
+                            {% if member.phone_number %}
                             <a href="https://wa.me/{{ member.phone_number|urlencode }}?text=مرحبا%20دكتور" class="social-btn whatsapp-btn" target="_blank">
                                 <i class="fab fa-whatsapp"></i> {% trans 'Consult Now' %}
                             </a>
+                        {% else %}
+                            <span class="text-muted">{% trans "Phone number not available" %}</span>
+                        {% endif %}
                         </div>
                     </div>
                     

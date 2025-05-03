@@ -2,7 +2,7 @@ from django.shortcuts import render,get_object_or_404
 from home.models import Service
 from .models import SpecialService  # استيراد النموذج SpecialService
 from django.contrib.auth.decorators import login_required
-from .models import Booking
+from .models import Booking,Category
 from django.core.mail import send_mail
 
 # Create your views here.
@@ -12,11 +12,20 @@ def services(request):
     
     service = Service.objects.filter(is_active=True)[:20]
     
+    
+    categories = Category.objects.all()
 
-    return render(request, 'services/services.html',{'service': service})
+
+    return render(request, 'services/services.html',{'service': service,'categories': categories})
 
 
-
+def services_by_category(request, category_id):
+    category = get_object_or_404(Category, id=category_id)
+    services = category.services.all()
+    return render(request, 'services/services_category.html', {
+        'category': category,
+        'services': services
+    })
 
 @login_required
 def order_summary(request, service_id):

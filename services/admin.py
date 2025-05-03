@@ -1,7 +1,7 @@
 # services/admin.py
 
 from django.contrib import admin
-from .models import SpecialService,Booking
+from .models import SpecialService,Booking,Category
 
 @admin.register(SpecialService)
 class SpecialServiceAdmin(admin.ModelAdmin):
@@ -9,6 +9,7 @@ class SpecialServiceAdmin(admin.ModelAdmin):
     list_filter = ('owner',)  # فلترة الخدمات حسب المالك
     search_fields = ('name', 'owner__name')  # البحث باستخدام اسم الخدمة أو اسم المالك
     
+admin.site.register(Category)
     
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
