@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-04-07 21:45+0200\n"
+"POT-Creation-Date: 2025-05-04 22:37+0300\n"
 "PO-Revision-Date: 2025-04-07 21:45+0200\n"
 "Last-Translator: שם מלא <EMAIL@ADDRESS>\n"
 "Language-Team: עברית <he@li.org>\n"
@@ -22,10 +22,6 @@ msgstr ""
 #: .\about\templates\about\about.html:15
 msgid "About Us"
 msgstr "אודותינו"
-
-#: .\about\templates\about\about.html:16
-msgid "Learn About Our Commitment to Excellence"
-msgstr "למדו על המחויבות שלנו למצוינות"
 
 #: .\about\templates\about\about.html:31
 msgid "Why Choose Us"
@@ -42,7 +38,8 @@ msgid ""
 "tirelessly to ensure your well-being and comfort."
 msgstr ""
 "אנו מחויבים לספק את השירותים הרפואיים והטיפול האיכותיים ביותר למטופלים שלנו. "
-"צוות אנשי המקצוע הרפואיים המסור שלנו עובד ללא לאות כדי להבטיח את רווחתכם ונוחותכם."
+"צוות אנשי המקצוע הרפואיים המסור שלנו עובד ללא לאות כדי להבטיח את רווחתכם "
+"ונוחותכם."
 
 #: .\about\templates\about\about.html:49
 msgid "High-quality medical services"
@@ -52,78 +49,84 @@ msgstr "שירותים רפואיים באיכות גבוהה"
 msgid "We provide top-tier healthcare that meets international standards."
 msgstr "אנו מספקים טיפול רפואי ברמה הגבוהה ביותר העומד בסטנדרטים בינלאומיים."
 
-#: .\about\templates\about\about.html:59
+#: .\about\templates\about\about.html:60
 msgid "Experienced medical team"
 msgstr "צוות רפואי מנוסה"
 
-#: .\about\templates\about\about.html:60
+#: .\about\templates\about\about.html:61
 msgid "Our doctors and staff have years of experience in their specialties."
 msgstr "הרופאים והצוות שלנו בעלי ניסיון של שנים בתחומי ההתמחות שלהם."
 
-#: .\about\templates\about\about.html:69
+#: .\about\templates\about\about.html:70
 msgid "Patient satisfaction guaranteed"
 msgstr "שביעות רצון המטופלים מובטחת"
 
-#: .\about\templates\about\about.html:70
+#: .\about\templates\about\about.html:71
 msgid "Your comfort and results are our top priority."
 msgstr "הנוחות והתוצאות שלכם הן העדיפות העליונה שלנו."
 
-#: .\about\templates\about\about.html:79
+#: .\about\templates\about\about.html:80
 msgid "Fast and reliable support"
 msgstr "תמיכה מהירה ואמינה"
 
-#: .\about\templates\about\about.html:80
+#: .\about\templates\about\about.html:81
 msgid "We're always available to answer your questions and concerns."
 msgstr "אנו תמיד זמינים לענות על שאלותיכם ודאגותיכם."
 
-#: .\about\templates\about\about.html:95
-msgid "Years of Experience"
-msgstr "שנות ניסיון"
+#: .\about\templates\about\about.html:96
 
-#: .\about\templates\about\about.html:109
+msgid "Many years of experience"
+msgstr "שנים רבות של ניסיון"
+
+#: .\about\templates\about\about.html:110
 msgid "Expert Care"
 msgstr "טיפול מומחה"
 
-#: .\about\templates\about\about.html:110
+#: .\about\templates\about\about.html:111
 msgid "Meet Our Doctor"
 msgstr "פגשו את הרופא שלנו"
 
-#: .\about\templates\about\about.html:112
+#: .\about\templates\about\about.html:113
 msgid ""
 "Our experienced doctor is committed to providing you with the highest "
 "quality care and personalized treatment plans."
 msgstr ""
-"הרופא המנוסה שלנו מחויב לספק לכם את הטיפול האיכותי ביותר ותוכניות טיפול מותאמות אישית."
+"הרופא המנוסה שלנו מחויב לספק לכם את הטיפול האיכותי ביותר ותוכניות טיפול "
+"מותאמות אישית."
 
-#: .\about\templates\about\about.html:128
+#: .\about\templates\about\about.html:130
 msgid "Consult Now"
 msgstr "התייעצו עכשיו"
 
-#: .\contact\templates\contact\contact.html:43 .\templates\parts\footer.html:88
-#: .\templates\parts\navbar.html:20
+#: .\about\templates\about\about.html:133
+msgid "Phone number not available"
+msgstr "מספר הטלפון אינו זמין"
+
+#: .\contact\templates\contact\contact.html:44 .\templates\parts\footer.html:89
+#: .\templates\parts\navbar.html:24 .\templates\parts\navbar.html:112
 msgid "Contact"
 msgstr "צור קשר"
 
-#: .\contact\templates\contact\contact.html:83
+#: .\contact\templates\contact\contact.html:84
 msgid "Get in Touch"
 msgstr "צרו קשר"
 
-#: .\contact\templates\contact\contact.html:93
 #: .\contact\templates\contact\contact.html:94
+#: .\contact\templates\contact\contact.html:95
 msgid "Enter Your Subject"
 msgstr "הזינו את הנושא שלכם"
 
-#: .\contact\templates\contact\contact.html:101
 #: .\contact\templates\contact\contact.html:102
+#: .\contact\templates\contact\contact.html:103
 msgid "Enter Your email"
 msgstr "הזינו את הדוא\"ל שלכם"
 
-#: .\contact\templates\contact\contact.html:109
 #: .\contact\templates\contact\contact.html:110
+#: .\contact\templates\contact\contact.html:111
 msgid "Enter Your Message"
 msgstr "הזינו את ההודעה שלכם"
 
-#: .\contact\templates\contact\contact.html:115
+#: .\contact\templates\contact\contact.html:116
 msgid "Send Message"
 msgstr "שלחו הודעה"
 
@@ -155,57 +158,79 @@ msgstr "שקופית"
 msgid "Slides"
 msgstr "שקופיות"
 
-#: .\home\templates\home\home.html:68
+#: .\home\templates\home\home.html:71
 msgid "Welcome to our Clinic"
 msgstr "ברוכים הבאים למרפאה שלנו"
 
-#: .\home\templates\home\home.html:75
+#: .\home\templates\home\home.html:78
 msgid ""
 "Enjoy a unique beauty experience in a warm and comfortable environment. Our "
 "team is dedicated to providing you with the best cosmetic solutions that "
 "enhance your beauty and give you a sense of satisfaction and confidence."
 msgstr ""
-"תיהנו מחוויית יופי ייחודית בסביבה חמה ונוחה. הצוות שלנו מחויב לספק לכם את הפתרונות הקוסמטיים הטובים ביותר "
-"שמשפרים את היופי שלכם ומעניקים לכם תחושת סיפוק וביטחון."
+"תיהנו מחוויית יופי ייחודית בסביבה חמה ונוחה. הצוות שלנו מחויב לספק לכם את "
+"הפתרונות הקוסמטיים הטובים ביותר שמשפרים את היופי שלכם ומעניקים לכם תחושת "
+"סיפוק וביטחון."
 
-#: .\home\templates\home\home.html:93
+#: .\home\templates\home\home.html:96
 msgid "Make your appointment today!"
 msgstr "קבעו את התור שלכם עוד היום!"
 
-#: .\home\templates\home\home.html:99
+#: .\home\templates\home\home.html:102
 msgid "+972 50-453-8833"
 msgstr "+972 50-453-8833"
 
-#: .\home\templates\home\home.html:113
+#: .\home\templates\home\home.html:116
 #: .\services\templates\services\services.html:17
-#: .\services\templates\services\services.html:51
-#: .\templates\parts\footer.html:87 .\templates\parts\navbar.html:19
+#: .\templates\parts\footer.html:88 .\templates\parts\navbar.html:23
+#: .\templates\parts\navbar.html:111
 msgid "Services"
 msgstr "שירותים"
 
-#: .\home\templates\home\home.html:114
-#: .\services\templates\services\services.html:52
+#: .\home\templates\home\home.html:117
 msgid "Special Services"
 msgstr "שירותים מיוחדים"
 
-#: .\home\templates\home\home.html:133
-#: .\services\templates\services\services.html:71
+#: .\home\templates\home\home.html:136
+#: .\services\templates\services\services_category.html:230
 msgid "Book Now"
 msgstr "הזמינו עכשיו"
 
-#: .\home\templates\home\home.html:331
+#: .\home\templates\home\home.html:338
 msgid "Discount"
 msgstr "הנחה"
 
-#: .\home\templates\home\home.html:331
+#: .\home\templates\home\home.html:338
 msgid "soon"
 msgstr "בקרוב"
 
-#: .\home\templates\home\home.html:333
+#: .\home\templates\home\home.html:340
 msgid "Special Offer"
 msgstr "הצעה מיוחדת"
 
+#: .\services\templates\services\my_bookings.html:6
+#: .\templates\parts\navbar.html:78 .\templates\parts\navbar.html:145
+msgid "My Bookings"
+msgstr "ההזמנות שלי"
+
+#: .\services\templates\services\my_bookings.html:13
+msgid "Paid:"
+msgstr "שולם:"
+
+#: .\services\templates\services\my_bookings.html:15
+msgid "Appointment:"
+msgstr "תור:"
+
+#: .\services\templates\services\my_bookings.html:19
+msgid "Appointment will be set by admin"
+msgstr "התור ייקבע על ידי המנהל"
+
+#: .\services\templates\services\my_bookings.html:26
+msgid "You have no bookings yet."
+msgstr "אין לך הזמנות עדיין."
+
 #: .\services\templates\services\order_summary.html:9
+#: .\services\templates\services\payment.html:19
 msgid "Order Summary"
 msgstr "סיכום הזמנה"
 
@@ -237,48 +262,160 @@ msgstr "המשיכו לתשלום"
 msgid "Back To Services"
 msgstr "חזרה לשירותים"
 
-#: .\templates\parts\footer.html:17
+#: .\services\templates\services\payment.html:9
+msgid "Complete Your Payment"
+msgstr "השלימו את התשלום"
+
+#: .\services\templates\services\payment.html:10
+msgid "Secure checkout with PayPal"
+msgstr "תשלום מאובטח דרך PayPal"
+
+#: .\services\templates\services\payment.html:20
+msgid "Secure"
+msgstr "מאובטח"
+
+#: .\services\templates\services\payment.html:23
+msgid "Total Amount"
+msgstr "סכום כולל"
+
+#: .\services\templates\services\payment_success.html:9
+msgid "Payment Successful!"
+msgstr "התשלום בוצע בהצלחה!"
+
+#: .\services\templates\services\payment_success.html:10
+msgid ""
+"Thank you for your payment. Your transaction has been completed successfully."
+msgstr "תודה על התשלום. הפעולה הסתיימה בהצלחה."
+
+#: .\services\templates\services\payment_success.html:11
+msgid "Return to Home"
+msgstr "חזרו לדף הבית"
+
+#: .\services\templates\services\services.html:51
+msgid "Categories"
+msgstr "קטגוריות"
+
+#: .\services\templates\services\services.html:52
+msgid "Browse by Category"
+msgstr "דפדף לפי קטגוריה"
+
+#: .\services\templates\services\services.html:72
+msgid "View Services"
+msgstr "הצג שירותים"
+
+#: .\services\templates\services\services_category.html:237
+msgid "No services found in this category."
+msgstr "לא נמצאו שירותים בקטגוריה זו."
+
+#: .\services\templates\services\services_category.html:245
+msgid "Back to Categories"
+msgstr "חזרה לשירותים"
+
+#: .\templates\account\login.html:13 .\templates\account\login.html:38
+msgid "Login"
+msgstr "התחברות"
+
+#: .\templates\account\login.html:17
+msgid "Oops!"
+msgstr "אופס!"
+
+#: .\templates\account\login.html:17
+msgid "Your username and password didn't match. Please try again."
+msgstr "שם המשתמש והסיסמה אינם תואמים. אנא נסה שוב."
+
+#: .\templates\account\login.html:25
+msgid ""
+"Your account doesn't have access to this page. Please login with an "
+"authorized account."
+msgstr "לחשבון שלך אין גישה לדף זה. אנא התחבר עם חשבון מורשה."
+
+
+#: .\templates\account\login.html:29
+msgid "Please login to access this page."
+msgstr "אנא התחבר כדי לגשת לדף הזה."
+
+#: .\templates\account\login.html:43
+msgid "Forgot your password?"
+msgstr "שכחת את הסיסמה?"
+
+#: .\templates\account\login.html:48 .\templates\account\signup.html:29
+msgid "or"
+msgstr "אוֹ"
+
+#: .\templates\account\login.html:53
+msgid "Sign in with "
+msgstr "התחבר באמצעות"
+
+#: .\templates\account\login.html:56
+msgid "Sign in with Google"
+msgstr "התחברות עם גוגל"
+
+#: .\templates\account\signup.html:13 .\templates\account\signup.html:19
+#: .\templates\parts\navbar.html:91 .\templates\parts\navbar.html:158
+msgid "Sign Up"
+msgstr "הרשמה"
+
+#: .\templates\account\signup.html:24
+msgid "Already have an account?"
+msgstr "כבר יש לך חשבון?"
+
+#: .\templates\account\signup.html:24
+msgid "Login here"
+msgstr "התחבר כאן"
+
+#: .\templates\account\signup.html:36
+msgid "Sign up with Google"
+msgstr "הירשם עם גוגל"
+
+#: .\templates\parts\footer.html:18
 msgid ""
 "A fully integrated cosmetic clinic offering the latest technologies in skin "
 "care, fillers, Botox, laser hair removal, and facial contouring. We care "
 "about your beauty and guarantee you the best results with the highest "
 "standards of safety and quality."
 msgstr ""
-"מרפאה קוסמטית משולבת לחלוטין המציעה את הטכנולוגיות העדכניות ביותר בטיפוח העור, מילויים, בוטוקס, הסרת שיער בלייזר "
-"ועיצוב פנים. אנו דואגים ליופי שלכם ומבטיחים לכם את התוצאות הטובות ביותר עם הסטנדרטים הגבוהים ביותר של בטיחות ואיכות."
+"מרפאה קוסמטית משולבת לחלוטין המציעה את הטכנולוגיות העדכניות ביותר בטיפוח "
+"העור, מילויים, בוטוקס, הסרת שיער בלייזר ועיצוב פנים. אנו דואגים ליופי שלכם "
+"ומבטיחים לכם את התוצאות הטובות ביותר עם הסטנדרטים הגבוהים ביותר של בטיחות "
+"ואיכות."
 
-#: .\templates\parts\footer.html:25
+#: .\templates\parts\footer.html:26
 msgid "Contact Info"
 msgstr "מידע ליצירת קשר"
 
-#: .\templates\parts\footer.html:48
+#: .\templates\parts\footer.html:49
 msgid "Our Location"
 msgstr "המיקום שלנו"
 
-#: .\templates\parts\footer.html:62
+#: .\templates\parts\footer.html:63
 msgid "Follow Us"
 msgstr "עקבו אחרינו"
 
-#: .\templates\parts\footer.html:85 .\templates\parts\navbar.html:17
+#: .\templates\parts\footer.html:86 .\templates\parts\navbar.html:21
+#: .\templates\parts\navbar.html:109
 msgid "Home"
 msgstr "בית"
 
-#: .\templates\parts\footer.html:86 .\templates\parts\navbar.html:18
+#: .\templates\parts\footer.html:87 .\templates\parts\navbar.html:22
+#: .\templates\parts\navbar.html:110
 msgid "About us"
 msgstr "אודותינו"
 
-#: .\templates\parts\navbar.html:93
+#: .\templates\parts\navbar.html:75 .\templates\parts\navbar.html:142
 msgid "Profile"
 msgstr "פרופיל"
 
-#: .\templates\parts\navbar.html:100
+#: .\templates\parts\navbar.html:83 .\templates\parts\navbar.html:152
 msgid "Logout"
 msgstr "התנתקות"
 
-#: .\templates\parts\navbar.html:107
+#: .\templates\parts\navbar.html:90 .\templates\parts\navbar.html:157
 msgid "Log in"
 msgstr "התחברות"
 
-#: .\templates\parts\navbar.html:108
-msgid "Sign Up"
-msgstr "הרשמה"
+#: .\templates\parts\navbar.html:117
+msgid "Select Language"
+msgstr "בחר שפה"
+
+#~ msgid "Learn About Our Commitment to Excellence"
+#~ msgstr "למדו על המחויבות שלנו למצוינות"
