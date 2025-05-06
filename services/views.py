@@ -19,8 +19,8 @@ def services(request):
     return render(request, 'services/services.html',{'service': service,'categories': categories})
 
 
-def services_by_category(request, category_id):
-    category = get_object_or_404(Category, id=category_id)
+def services_by_category(request, category_slug):
+    category = get_object_or_404(Category, slug=category_slug)
     services = category.services.all()
     return render(request, 'services/services_category.html', {
         'category': category,
