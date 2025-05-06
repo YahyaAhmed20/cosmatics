@@ -60,12 +60,35 @@ class SpecialService(Service):
         verbose_name="services"
     )
     # إضافة حقول جديدة إذا كنت تحتاج إلى توسيع النموذج
+    
+    slug = models.SlugField(unique=True, blank=True, null=True, help_text="Auto-generated slug for URLs")
 
     def __str__(self):
         return f"Special Service: {self.name}"  # افترض أن النموذج الأصلي يحتوي على حقل اسمه "name"
     
     
+    def upload_to(self, filename):
+        """Define the upload path for images using the slug (if applicable)."""
+        return f"special_service_images/{self.slug}/{filename}"
 
+    def generate_unique_slug(self, new_slug=None):
+        """Generate a unique slug based on the service name."""
+        if new_slug is not None:
+            slug = new_slug
+        else:
+            slug = slugify(self.name)  # استخدام حقل name من Service
+        klass = self.__class__
+        qs_exists = klass.objects.filter(slug=slug).exists()
+        if qs_exists:
+            new_slug = f"{slug}-{get_random_string(length=4)}"
+            return self.generate_unique_slug(new_slug=new_slug)
+        return slug
+
+    def save(self, *args, **kwargs):
+        """Automatically generate a slug if not provided."""
+        if not self.slug:
+            self.slug = self.generate_unique_slug()
+        super().save(*args, **kwargs)
 
 class Booking(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)

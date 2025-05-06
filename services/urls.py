@@ -12,8 +12,9 @@ urlpatterns = [
     path('my-bookings/', views.my_bookings, name='my_bookings'),
 
     path('category/<slug:category_slug>/', views.services_by_category, name='services_by_category'),
+    
 
-    path('order-summary/<int:service_id>/', views.order_summary, name='order_summary'),
+    path('order-summary/<slug:service_slug>/', views.order_summary, name='order_summary'),
     path('payment/', views.payment, name='payment'),
     path('payment-success/', views.payment_success, name='payment_success'),
 

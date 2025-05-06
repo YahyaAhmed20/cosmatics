@@ -28,19 +28,17 @@ def services_by_category(request, category_slug):
     })
 
 @login_required
-def order_summary(request, service_id):
-    service = get_object_or_404(SpecialService, id=service_id)
+def order_summary(request, service_slug):
+    service = get_object_or_404(SpecialService, slug=service_slug)
 
     # نعمل booking جديد
     booking = Booking.objects.create(
         user=request.user,
         service=service,
-        is_paid=False  # لسه مدفعش
+        is_paid=False
     )
 
-    # نحفظ ID الحجز في session علشان نستخدمه بعد الدفع
     request.session['booking_id'] = booking.id
-
     total_price = float(service.price)
     request.session['total_price'] = total_price
 
@@ -50,8 +48,6 @@ def order_summary(request, service_id):
         'total_price': total_price,
     }
     return render(request, 'services/order_summary.html', context)
-
-
 # services/views.py
 
 def payment(request):
@@ -94,5 +90,8 @@ def payment_success(request):
 
 @login_required
 def my_bookings(request):
-    bookings = Booking.objects.filter(user=request.user).order_by('-created_at')
+    bookings = Booking.objects.filter(user=request.user, is_paid=True).order_by('-created_at')
     return render(request, 'services/my_bookings.html', {'bookings': bookings})
+
+
+
