@@ -14,7 +14,6 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
-from decouple import config
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -23,19 +22,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('DJANGO_SECRET_KEY')
+SECRET_KEY = 'django-insecure-be6-00md05vx(pj7h2*%zgx0n3g%pz^(+k&2cz1m!p9quo)78j'
 # SECURITY WARNING: don't run with debug turned on in production!
-# DEBUG = True
-DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
+DEBUG = True
 # Debug
 
-# ALLOWED_HOSTS = ["*"]
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost').split(',')
+ALLOWED_HOSTS = ["*"]
 # ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
-# CSRF_TRUSTED_ORIGINS = [
-#     "https://cosmatics-production.up.railway.app",
-# ]
-CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='https://localhost').split(',') 
+CSRF_TRUSTED_ORIGINS = [
+    "https://cosmatics-production.up.railway.app",
+]
 
 
 
@@ -138,24 +134,24 @@ WSGI_APPLICATION = 'project.wsgi.application'
 # }
 
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'sniperdb',
-        'USER': 'postgres',
-        'PASSWORD': 'yahya0100',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
-}
-
-
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'sniperdb',
+#         'USER': 'postgres',
+#         'PASSWORD': 'yahya0100',
+#         'HOST': 'localhost',
+#         'PORT': '5432',
 #     }
 # }
+
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
 
 AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
@@ -264,8 +260,8 @@ ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'  # أو 'http' حسب استخدامك �
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
-            'client_id': config('GOOGLE_CLIENT_ID'),
-            'secret': config('GOOGLE_SECRET'),
+            'client_id': '667352803940-n2mr6khev2m13givg06tiq6ii1ob3pvf.apps.googleusercontent.com',
+            'secret':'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',
             'key': ''
         },
         'SCOPE': ['profile', 'email'],
@@ -308,14 +304,8 @@ ACCOUNT_SIGNUP_REDIRECT_URL = '/'  # إعادة توجيه المستخدمين 
 
 # العملة الأساسية
 BASE_CURRENCY = 'ILS'  # شيكل إسرائيلي
-STRIPE_PUBLIC_KEY = config('STRIPE_PUBLIC_KEY')
-STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY')
-STRIPE_WEBHOOK_SECRET = config('STRIPE_WEBHOOK_SECRET')
+STRIPE_PUBLIC_KEY = 'pk_test_51RM8vYHY0XhBaODWYkLnJyXppkWg45W0BkH47tC5JM6J0URyICXESepx5JBw17LetM6jtjUd4fPDXCmttRNtiX7N00QgSp8pR8'
+STRIPE_SECRET_KEY = 'sk_test_51RM8vYHY0XhBaODWKDDsBdVeXfU9fFPM6uAlFnhZ5WL9hYWSRHAR8xcyH77hJbTfBzy9IYiQBO205CtPnobF21Sd00Ce8OkaRW'
+STRIPE_WEBHOOK_SECRET ='whsec_f4yt5cUDfeyecFDSzWLFxHBt38DT5DS9'
 
 
-SECURE_SSL_REDIRECT = False
-SESSION_COOKIE_SECURE = False
-CSRF_COOKIE_SECURE = False
-X_FRAME_OPTIONS = 'DENY'
-SECURE_BROWSER_XSS_FILTER = True
-SECURE_CONTENT_TYPE_NOSNIFF = True
