@@ -9,7 +9,7 @@ urlpatterns = [
 
     # المصادقة عبر allauth و Django auth
     path('accounts/', include('allauth.urls')),
-    # path('accounts/', include('django.contrib.auth.urls')),
+    path('accounts/', include('django.contrib.auth.urls')),
     path('i18n/setlang/', set_language, name='set_language'),
 
     
