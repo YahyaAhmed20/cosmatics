@@ -79,8 +79,6 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 
 
-    
-
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # ← ضعه هنا مباشرة بعد SecurityMiddleware

@@ -39,6 +39,7 @@
                     <input type="hidden" name="next" value="{{ next }}">
                 </form>
                 
+
              
                 <div class="separator my-4">
                     <div class="line"></div>
@@ -69,6 +70,11 @@
                 
                 
                 <style>
+
+
+                    a[href="{% url 'account_reset_password' %}"] {
+    display: none;
+}
                     .separator {
                         display: flex;
                         align-items: center;
