@@ -21,6 +21,9 @@ urlpatterns = [
     path('services/', include('services.urls', namespace='services')),
     path('contact-us/', include('contact.urls', namespace='contact')),
     path('', include('home.urls', namespace='home')),
+    
+    
+    
 ]
 
 # إعدادات الملفات الثابتة (في وضع التطوير)

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-04 22:37+0300\n"
+"POT-Creation-Date: 2025-05-08 21:25+0300\n"
 "PO-Revision-Date: 2025-04-07 21:45+0200\n"
 "Last-Translator: שם מלא <EMAIL@ADDRESS>\n"
 "Language-Team: עברית <he@li.org>\n"
@@ -74,7 +74,6 @@ msgid "We're always available to answer your questions and concerns."
 msgstr "אנו תמיד זמינים לענות על שאלותיכם ודאגותיכם."
 
 #: .\about\templates\about\about.html:96
-
 msgid "Many years of experience"
 msgstr "שנים רבות של ניסיון"
 
@@ -130,31 +129,31 @@ msgstr "הזינו את ההודעה שלכם"
 msgid "Send Message"
 msgstr "שלחו הודעה"
 
-#: .\home\models.py:6
+#: .\home\models.py:7
 msgid "Title"
 msgstr "כותרת"
 
-#: .\home\models.py:7
+#: .\home\models.py:8
 msgid "Subtitle"
 msgstr "כותרת משנה"
 
-#: .\home\models.py:8
+#: .\home\models.py:9
 msgid "Description"
 msgstr "תיאור"
 
-#: .\home\models.py:9
+#: .\home\models.py:10
 msgid "Image"
 msgstr "תמונה"
 
-#: .\home\models.py:10
+#: .\home\models.py:11
 msgid "Is Active?"
 msgstr "פעיל?"
 
-#: .\home\models.py:16
+#: .\home\models.py:17
 msgid "Slide"
 msgstr "שקופית"
 
-#: .\home\models.py:17
+#: .\home\models.py:18
 msgid "Slides"
 msgstr "שקופיות"
 
@@ -230,7 +229,6 @@ msgid "You have no bookings yet."
 msgstr "אין לך הזמנות עדיין."
 
 #: .\services\templates\services\order_summary.html:9
-#: .\services\templates\services\payment.html:19
 msgid "Order Summary"
 msgstr "סיכום הזמנה"
 
@@ -262,21 +260,45 @@ msgstr "המשיכו לתשלום"
 msgid "Back To Services"
 msgstr "חזרה לשירותים"
 
-#: .\services\templates\services\payment.html:9
+#: .\services\templates\services\payment.html:8
 msgid "Complete Your Payment"
 msgstr "השלימו את התשלום"
 
-#: .\services\templates\services\payment.html:10
-msgid "Secure checkout with PayPal"
-msgstr "תשלום מאובטח דרך PayPal"
+#: .\services\templates\services\payment.html:9
 
-#: .\services\templates\services\payment.html:20
-msgid "Secure"
-msgstr "מאובטח"
+msgid "Secure checkout with Stripe"
+msgstr "קופה מאובטחת עם Stripe"
 
-#: .\services\templates\services\payment.html:23
-msgid "Total Amount"
-msgstr "סכום כולל"
+#: .\services\templates\services\payment.html:22
+msgid "Amount (ILS)"
+msgstr "סכום (שקלים)"
+
+#: .\services\templates\services\payment.html:27
+
+msgid "Select Currency"
+msgstr "בחר שפה"
+
+#: .\services\templates\services\payment.html:36
+msgid "Card Information"
+msgstr "פרטי כרטיס"
+
+#: .\services\templates\services\payment.html:41
+msgid "Pay Now"
+msgstr "שלם עכשיו"
+
+#: .\services\templates\services\payment.html:57
+msgid "Success"
+msgstr "הצלחה"
+
+#: .\services\templates\services\payment.html:58
+#, fuzzy
+#| msgid "Payment Successful!"
+msgid "Payment successful!"
+msgstr "התשלום בוצע בהצלחה!"
+
+#: .\services\templates\services\payment.html:59
+msgid "Error"
+msgstr "שגיאה"
 
 #: .\services\templates\services\payment_success.html:9
 msgid "Payment Successful!"
@@ -328,7 +350,6 @@ msgid ""
 "Your account doesn't have access to this page. Please login with an "
 "authorized account."
 msgstr "לחשבון שלך אין גישה לדף זה. אנא התחבר עם חשבון מורשה."
-
 
 #: .\templates\account\login.html:29
 msgid "Please login to access this page."
@@ -416,6 +437,12 @@ msgstr "התחברות"
 #: .\templates\parts\navbar.html:117
 msgid "Select Language"
 msgstr "בחר שפה"
+
+#~ msgid "Secure"
+#~ msgstr "מאובטח"
+
+#~ msgid "Total Amount"
+#~ msgstr "סכום כולל"
 
 #~ msgid "Learn About Our Commitment to Excellence"
 #~ msgstr "למדו על המחויבות שלנו למצוינות"

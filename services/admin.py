@@ -1,7 +1,7 @@
 # services/admin.py
 
 from django.contrib import admin
-from .models import SpecialService,Booking,Category
+from .models import SpecialService,Booking,Category,Payment
 
 @admin.register(SpecialService)
 class SpecialServiceAdmin(admin.ModelAdmin):
@@ -10,6 +10,18 @@ class SpecialServiceAdmin(admin.ModelAdmin):
     search_fields = ('name', 'owner__name')  # البحث باستخدام اسم الخدمة أو اسم المالك
     
 admin.site.register(Category)
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ('transaction_id', 'get_user', 'amount_usd', 'amount_ils', 'status', 'created_at')
+    list_filter = ('status', 'created_at')
+    search_fields = ('transaction_id', 'user__username')
+    ordering = ('-created_at',)  # عرض أحدث الدفعات أولًا
+
+    def get_user(self, obj):
+        return obj.user.username if obj.user else "Guest"
+    get_user.short_description = 'User'  # عنوان العمود
+
     
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):

@@ -14,6 +14,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
+from decouple import config
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -22,17 +23,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-be6-00md05vx(pj7h2*%zgx0n3g%pz^(+k&2cz1m!p9quo)78j'
-
+SECRET_KEY = config('DJANGO_SECRET_KEY')
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# DEBUG = True
+DEBUG = config('DJANGO_DEBUG', default=False, cast=bool)
 # Debug
 
-ALLOWED_HOSTS = ["*"]
+# ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='127.0.0.1,localhost').split(',')
 # ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
-CSRF_TRUSTED_ORIGINS = [
-    "https://cosmatics-production.up.railway.app",
-]
+# CSRF_TRUSTED_ORIGINS = [
+#     "https://cosmatics-production.up.railway.app",
+# ]
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='https://localhost').split(',') 
 
 
 
@@ -122,14 +125,15 @@ WSGI_APPLICATION = 'project.wsgi.application'
 
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME':'natour_db',
-#         "USER": "root",
-#         "PASSWORD": "yahya0100",
-#         "HOST": "127.0.0.1",
-#         "PORT": "3306",
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME':'railway',
+#         "USER": "postgres",
+#         "PASSWORD": "JZnhoDtVVfuyYqqIeMEQCTiONPcSxmSx",
+#         "HOST": "trolley.proxy.rlwy.net",
+#         "PORT": '38941',
 #     }
 # }
+
 
 # DATABASES = {
 #     'default': {
@@ -256,18 +260,16 @@ SOCIALACCOUNT_QUERY_EMAIL = True
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
         'APP': {
-            'client_id': '667352803940-n2mr6khev2m13givg06tiq6ii1ob3pvf.apps.googleusercontent.com',
-            'secret': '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',
+            'client_id': config('GOOGLE_CLIENT_ID'),
+            'secret': config('GOOGLE_SECRET'),
             'key': ''
-            },
+        },
         'SCOPE': ['profile', 'email'],
         'AUTH_PARAMS': {'access_type': 'online'},
-        
     }
 }
-
 # شيلها عشان تشغل gmail علي python
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
+# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 # ,
 #         'SCOPE': ['profile', 'email'],
 #         'AUTH_PARAMS': {'access_type': 'online'},
@@ -296,6 +298,20 @@ SOCIALACCOUNT_LOGIN_ON_GET = True
 
 ACCOUNT_AUTHENTICATED_REDIRECT_URL = '/'  # إعادة توجيه المستخدمين بعد تسجيل الدخول
 ACCOUNT_SIGNUP_REDIRECT_URL = '/'  # إعادة توجيه المستخدمين بعد التسجيل
+# Stripe Keys
+# STRIPE_PUBLIC_KEY = 'pk_test_51RM8vxHJYJJUXKllTOODjyXlahZ2Ik8msRwzCuwBuOzTw23Bhj7FVsmtJU9ksY2ZyiTGAd8D0Ftp69cY6BInFCEl0034uMfkOS'
+# STRIPE_SECRET_KEY = 'sk_test_51RM8vxHJYJJUXKllbcgdG2GEZZ8UD1vgOzmHF6Cq3qTUbt8eEDNiDdY25a6pM3jY9PvpaOYVbiEhzPVSaFKtVM7q00M6w8WyQ4'
+
+# العملة الأساسية
+BASE_CURRENCY = 'ILS'  # شيكل إسرائيلي
+STRIPE_PUBLIC_KEY = config('STRIPE_PUBLIC_KEY')
+STRIPE_SECRET_KEY = config('STRIPE_SECRET_KEY')
+STRIPE_WEBHOOK_SECRET = config('STRIPE_WEBHOOK_SECRET')
 
 
-
+SECURE_SSL_REDIRECT = True
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+X_FRAME_OPTIONS = 'DENY'
+SECURE_BROWSER_XSS_FILTER = True
+SECURE_CONTENT_TYPE_NOSNIFF = True

@@ -11,10 +11,18 @@ added  in admin site url
 change site_id to 2 
 
 
-
+-_____________________
 https://cosmatics-production.up.railway.app/accounts/google/login/callback/
+ المفروض هضيف دول ف railway viribles   
+STRIPE_PUBLIC_KEY = 'pk_test_51RM8vxHJYJJUXKllTOODjyXlahZ2Ik8msRwzCuwBuOzTw23Bhj7FVsmtJU9ksY2ZyiTGAd8D0Ftp69cY6BInFCEl0034uMfkOS'
+STRIPE_SECRET_KEY = 'sk_test_51RM8vxHJYJJUXKllbcgdG2GEZZ8UD1vgOzmHF6Cq3qTUbt8eEDNiDdY25a6pM3jY9PvpaOYVbiEhzPVSaFKtVM7q00M6w8WyQ4'
+STRIPE_WEBHOOK_SECRET = 'whsec_f4yt5cUDfeyecFDSzWLFxHBt38DT5DS9'
 
+وغير ده ب domain real 
+https://cosmatics-production.up.railway.app/stripe/webhook/
 
+ومتنساش database 
+____________________-
 علشان اسجل gmail باي حاجه 
 
 1: added  Authorized redirect URIs     https://cosmatics-production.up.railway.app/accounts/google/login/callback/

@@ -1,0 +1,1089 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Payment Header -->
+    <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-primary">{% trans "Complete Your Payment" %}</h2>
+        <p class="text-muted">{% trans "Secure checkout with PayPal" %}</p>
+    </div>
+
+    <!-- Payment Card -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="card-title mb-0">{% trans "Order Summary" %}</h5>
+                        <span class="fw-bold text-dark">{% trans "Secure" %}</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-3 border-top">
+                        <strong class="text-muted">{% trans "Total Amount" %}</strong>
+                        <h4 class="fw-bold text-dark">₪{{ total_price }}</h4>
+                    </div>
+                    <!-- PayPal Button Container -->
+                    <div id="paypal-button-container" class="mt-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=Ae4QLC_-2UYkbqVhXA6Lb-r9bB3lEW9byzjxZvKZxb5lIc4VN94eCJ9i07jlLVoOW2ns8RzN5vYUb2u3&currency=USD"></script>
+
+<script>
+    paypal.Buttons({
+        // Style customization for PayPal button
+        style: {
+            layout: 'vertical',
+            color: 'gold',
+            shape: 'rect',
+            label: 'pay'
+        },
+        createOrder: function(data, actions) {
+            return actions.order.create({
+                purchase_units: [{
+                    amount: {
+                        value: '{{ total_price }}',
+                        currency_code: 'USD'
+                    },
+                    description: 'Payment for Services'
+                }]
+            });
+        },
+        onApprove: function(data, actions) {
+            return actions.order.capture().then(function(details) {
+                // Enhanced success message
+                const payerName = details.payer.name.given_name;
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Payment Successful!',
+                    text: `Thank you, ${payerName}. Your transaction was completed.`,
+                    confirmButtonColor: '#3085d6',
+                }).then(() => {
+                    window.location.href = "{% url 'services:payment_success' %}";
+                });
+            });
+        },
+        onError: function(err) {
+            // Error handling
+            Swal.fire({
+                icon: 'error',
+                title: 'Payment Failed',
+                text: 'Something went wrong. Please try again.',
+                confirmButtonColor: '#d33',
+            });
+        }
+    }).render('#paypal-button-container');
+</script>
+
+<!-- SweetAlert2 CDN for better alerts -->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+{% endblock %}
+
+
+
+
+
+# services/models.py
+from about.models import TeamMember
+from django.db import models
+from django.contrib.auth.models import User
+
+from home.models import Service
+
+from django.utils.text import slugify
+from django.utils.crypto import get_random_string
+class Category(models.Model):
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(unique=True, blank=True,null=True, help_text="Auto-generated slug for URLs")
+    image = models.ImageField(upload_to='category_images/', verbose_name="صورة القسم")
+
+    class Meta:
+        verbose_name_plural = "Categories"
+
+    def __str__(self):
+        return self.name
+
+    def upload_to(self, filename):
+        """Define the upload path for category images using the slug."""
+        return f"category_images/{self.slug}/{filename}"
+
+    def generate_unique_slug(self, new_slug=None):
+        """Generate a unique slug based on the category name."""
+        if new_slug is not None:
+            slug = new_slug
+        else:
+            slug = slugify(self.name)
+        klass = self.__class__
+        qs_exists = klass.objects.filter(slug=slug).exists()
+        if qs_exists:
+            new_slug = f"{slug}-{get_random_string(length=4)}"
+            return self.generate_unique_slug(new_slug=new_slug)
+        return slug
+
+    def save(self, *args, **kwargs):
+        """Automatically generate a slug if not provided."""
+        if not self.slug:
+            self.slug = self.generate_unique_slug()
+        super().save(*args, **kwargs)
+
+class SpecialService(Service):
+    
+    owner = models.ForeignKey(
+        TeamMember, 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True, 
+        related_name='special_services'
+    )
+    
+    category = models.ForeignKey(
+        Category,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='services',
+        verbose_name="services"
+    )
+    # إضافة حقول جديدة إذا كنت تحتاج إلى توسيع النموذج
+    
+    slug = models.SlugField(unique=True, blank=True, null=True, help_text="Auto-generated slug for URLs")
+
+    def __str__(self):
+        return f"Special Service: {self.name}"  # افترض أن النموذج الأصلي يحتوي على حقل اسمه "name"
+    
+    
+    def upload_to(self, filename):
+        """Define the upload path for images using the slug (if applicable)."""
+        return f"special_service_images/{self.slug}/{filename}"
+
+    def generate_unique_slug(self, new_slug=None):
+        """Generate a unique slug based on the service name."""
+        if new_slug is not None:
+            slug = new_slug
+        else:
+            slug = slugify(self.name)  # استخدام حقل name من Service
+        klass = self.__class__
+        qs_exists = klass.objects.filter(slug=slug).exists()
+        if qs_exists:
+            new_slug = f"{slug}-{get_random_string(length=4)}"
+            return self.generate_unique_slug(new_slug=new_slug)
+        return slug
+
+    def save(self, *args, **kwargs):
+        """Automatically generate a slug if not provided."""
+        if not self.slug:
+            self.slug = self.generate_unique_slug()
+        super().save(*args, **kwargs)
+
+class Booking(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    service = models.ForeignKey(Service, on_delete=models.CASCADE)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_paid = models.BooleanField(default=False)
+    appointment_date = models.DateField(null=True, blank=True)  # العميل يحددها بعد الدفع
+
+    def __str__(self):
+        return f"{self.user.username} - {self.service.name}"
+
+
+# home
+
+
+from django.urls import path
+
+from . import views
+
+app_name = 'services'
+
+urlpatterns = [
+    path('', views.services, name='services'),
+    path('my-bookings/', views.my_bookings, name='my_bookings'),
+
+    path('category/<slug:category_slug>/', views.services_by_category, name='services_by_category'),
+    
+
+    path('order-summary/<slug:service_slug>/', views.order_summary, name='order_summary'),
+    path('payment/', views.payment, name='payment'),
+    path('payment-success/', views.payment_success, name='payment_success'),
+
+   
+
+    
+]
+
+
+
+from django.shortcuts import render,get_object_or_404
+from home.models import Service
+from .models import SpecialService  # استيراد النموذج SpecialService
+from django.contrib.auth.decorators import login_required
+from .models import Booking,Category
+from django.core.mail import send_mail
+
+# Create your views here.
+
+# Create your views here.
+def services(request):
+    
+    service = Service.objects.filter(is_active=True)[:20]
+    
+    
+    categories = Category.objects.all()
+
+
+    return render(request, 'services/services.html',{'service': service,'categories': categories})
+
+
+def services_by_category(request, category_slug):
+    category = get_object_or_404(Category, slug=category_slug)
+    services = category.services.all()
+    return render(request, 'services/services_category.html', {
+        'category': category,
+        'services': services
+    })
+
+@login_required
+def order_summary(request, service_slug):
+    service = get_object_or_404(SpecialService, slug=service_slug)
+
+    # نعمل booking جديد
+    booking = Booking.objects.create(
+        user=request.user,
+        service=service,
+        is_paid=False
+    )
+
+    request.session['booking_id'] = booking.id
+    total_price = float(service.price)
+    request.session['total_price'] = total_price
+
+    context = {
+        'doctor_name': service.owner.name if service.owner else "غير محدد",
+        'service': service,
+        'total_price': total_price,
+    }
+    return render(request, 'services/order_summary.html', context)
+# services/views.py
+
+def payment(request):
+    # جلب السعر الإجمالي من الجلسة
+    total_price = request.session.get('total_price', 0)  # إذا لم يكن موجودًا، استخدم القيمة الافتراضية 0
+
+    # التأكد من أن القيمة عدد صحيح أو عشري
+    if isinstance(total_price, float):
+        total_price = round(total_price, 2)  # تقريب السعر إلى رقمين عشريين
+
+    return render(request, 'services/payment.html', {'total_price': total_price})
+
+@login_required
+def payment_success(request):
+    booking_id = request.session.get('booking_id')
+
+    if not booking_id:
+        return render(request, 'services/payment_success.html', {'error': 'لم يتم العثور على حجز'})
+
+    booking = Booking.objects.get(id=booking_id, user=request.user)
+
+    # نحدث حالة الحجز إنه مدفوع
+    booking.is_paid = True
+    booking.save()
+
+    # (اختياري) نبعت له إيميل
+    send_mail(
+        subject='تم تأكيد الحجز',
+        message=f"تم تأكيد حجزك لخدمة: {booking.service.name}. برجاء اختيار موعد الحضور.",
+        from_email='clinic@example.com',
+        recipient_list=[request.user.email],
+        fail_silently=True
+    )
+
+    return render(request, 'services/payment_success.html', {'booking': booking})
+
+
+# views.py
+
+
+@login_required
+def my_bookings(request):
+    bookings = Booking.objects.filter(user=request.user, is_paid=True).order_by('-created_at')
+    return render(request, 'services/my_bookings.html', {'bookings': bookings}) 
+
+
+
+
+
+HOME 
+________________________
+
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+{% load i18n %}
+
+
+
+
+<!-- Home Slider -->
+<div class="home">
+    <div class="home_slider_container">
+        <div class="owl-carousel owl-theme home_slider">
+            {% for slide in slides %}
+                <div class="owl-item">
+                    <div class="background_image" style="background-image: url({{ slide.image.url }})"></div>
+                    <div class="home_container">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="home_content">
+                                        <div class="home_title">{{ slide.title }}</div>
+                                        <div class="home_subtitle" style="color: #D4378F;">{{ slide.subtitle }}</div>
+                                        <div class="home_text">
+                                            <p>{{ slide.description }}</p>
+                                        </div>
+                                        <div class="home_buttons d-flex flex-row align-items-center justify-content-start">
+                                            {% if slide.button_1_text and slide.button_1_link %}
+                                                <div class="button button_1 trans_200">
+                                                    <a href="{{ slide.button_1_link }}">{{ slide.button_1_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                            {% if slide.button_2_text and slide.button_2_link %}
+                                                <div class="button button_2 trans_200">
+                                                    <a href="{{ slide.button_2_link }}">{{ slide.button_2_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <!-- Home Slider Dots -->
+        <div class="home_slider_dots">
+            <ul id="home_slider_custom_dots" class="home_slider_custom_dots d-flex flex-row align-items-center justify-content-start">
+                {% for slide in slides %}
+                    <li class="home_slider_custom_dot trans_200 {% if forloop.first %}active{% endif %}"></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Intro Section -->
+<div class="intro">
+    <div class="container">
+        <div class="row">
+            <!-- Intro Content -->
+            <div class="col-lg-6 intro_col">
+                <div class="intro_content">
+                    <div class="section_title_container">
+                        <!-- Subtitle -->
+                        {% comment %} <div class="section_subtitle">{% trans "this is dr Natour " %}</div> {% endcomment %}
+                    
+                        <!-- Main Title -->
+                        <div class="section_title">
+                            <h2>{% trans "Welcome to our Clinic" %}</h2>
+                        </div>
+                    </div>
+                    
+                    <!-- Introductory Text -->
+                    <div class="intro_text">
+                        <p>
+                            {% trans "Enjoy a unique beauty experience in a warm and comfortable environment. Our team is dedicated to providing you with the best cosmetic solutions that enhance your beauty and give you a sense of satisfaction and confidence."%}
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+          
+        </div>
+    </div>
+</div>
+
+
+<div class="cta">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="cta_container d-flex flex-lg-row flex-column align-items-lg-center align-items-start justify-content-start">
+                    <div class="cta_content">
+                        <div class="cta_title">{% trans "Make your appointment today!" %}</div>
+                        {% comment %} <div class="cta_text">{% trans "Etiam ac erat ut enim maximus accumsan vel ac nisl" %}</div> {% endcomment %}
+                    </div>
+                    <div class="cta_phone ml-lg-auto">
+                        <a href="https://wa.me/972504538833" class="text-white text-decoration-none" target="_blank">
+                            {% trans "+972 50-453-8833" %}
+                        </a>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Services Section -->
+<div class="services py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <div class="section_title_container mb-5">
+                    <div class="section_subtitle text-primary mb-2">{% trans 'Services'%}</div>
+                    <div class="section_title"><h2>{% trans 'Special Services'%}</h2></div>
+                </div>
+            </div>
+        </div>
+        <div class="row services_row">
+            {% for service in service %}
+                <div class="col-xl-4 col-md-6 service_col">
+                    <div class="service text-center shadow-lg rounded-lg p-4 mb-5 hover-effect">
+                        <div class="image_container mb-4">
+                            <div class="image_circle">
+                                <img src="{{ service.icon.url }}" alt="{{ service.name }}" class="service-img">
+                            </div>
+                        </div>
+                        <div class="service_title mb-3 fw-bold">{{ service.name }}</div>
+                        <div class="service_text mb-3">
+                            <p>{{ service.description }}</p>
+                        </div>
+                        <div class="service_price mb-3 text-primary fw-bold">₪{{ service.price }}</div>
+                        <div class="button_container">
+                            <a href="{% url 'services:order_summary' service.id %}" class="button button_1 intro_button trans_200">{% trans 'Book Now' %} </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<style>
+
+
+    
+/* أنماط لتحسين شكل الخدمات والصور */
+.services {
+    background-color: #f9fbff;
+}
+.section_subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+.section_title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+.section_title h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    border-radius: 10px;
+}
+.service {
+    transition: all 0.4s ease;
+    border: none;
+    background-color: white;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.service:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+.service:hover:before {
+    opacity: 1;
+}
+.hover-effect:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+}
+/* تصميم جديد للصور - طريقة Circle Image مع تأثيرات ومسافة أكبر */
+.image_container {
+    position: relative;
+    height: 220px; /* زيادة الارتفاع لإبعاد الصورة */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0; /* إضافة مسافة حول الصورة */
+}
+.image_circle {
+    width: 200px; /* تقليل حجم الدائرة قليلاً */
+    height: 250px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(37, 117, 252, 0.2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+}
+.image_circle:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+.service:hover .image_circle:before {
+    opacity: 1;
+}
+.service:hover .image_circle {
+    box-shadow: 0 15px 35px rgba(37, 117, 252, 0.4);
+    transform: scale(1.05);
+}
+.service-img {
+    width: 85%; /* تقليل حجم الصورة داخل الدائرة */
+    height: 85%;
+    object-fit: contain; /* تغيير من cover إلى contain لإظهار الصورة كاملة */
+    transition: all 0.5s ease;
+    transform: scale(0.95);
+}
+.service:hover .service-img {
+    transform: scale(1);
+}
+/* باقي الأنماط */
+.service_title {
+    font-size: 1.4rem;
+    color: #333;
+    position: relative;
+    padding-bottom: 12px;
+    margin-top: 10px; /* زيادة المسافة بين الصورة والعنوان */
+}
+.service_title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+.service_text {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.service_price {
+    font-size: 1.8rem;
+    background: -webkit-linear-gradient(#6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.shadow-lg {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.rounded-lg {
+    border-radius: 15px;
+}
+.button_1 {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.button_1:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(135deg, #5a0eb0 0%, #1e65d8 100%);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+.button_1:hover {
+    color: white;
+    box-shadow: 0 7px 15px rgba(37, 117, 252, 0.4);
+}
+.button_1:hover:before {
+    width: 100%;
+}
+</style>
+
+<!-- Extra Section -->
+<div class="extra">
+    <div class="parallax_background parallax-window" data-parallax="scroll" data-image-src="{% static 'images/why_1.JPG' %}" data-speed="0.8"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="extra_container d-flex flex-row align-items-start justify-content-end">
+                    <div class="extra_content">
+                        <div class="extra_disc d-flex flex-row align-items-end justify-content-start">
+                            
+                            
+                            <div style="color: #D4378F;">50<span>%</span></div>
+
+                                <div>{% trans "Discount" %} {% trans "soon" %}</div>
+                            </div>
+                            <div class="extra_title">{% trans "Special Offer" %}</div>
+                            <div class="extra_text">
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock body %}
+
+
+{% extends 'base.html' %}
+{% load static %}
+{% block body %}
+{% load i18n %}
+
+
+
+
+<!-- Home Slider -->
+<div class="home">
+    <div class="home_slider_container">
+        <div class="owl-carousel owl-theme home_slider">
+            {% for slide in slides %}
+                <div class="owl-item">
+                    <div class="background_image" style="background-image: url({{ slide.image.url }})"></div>
+                    <div class="home_container">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col">
+                                    <div class="home_content">
+                                        <div class="home_title">{{ slide.title }}</div>
+                                        <div class="home_subtitle" style="color: #D4378F;">{{ slide.subtitle }}</div>
+                                        <div class="home_text">
+                                            <p>{{ slide.description }}</p>
+                                        </div>
+                                        <div class="home_buttons d-flex flex-row align-items-center justify-content-start">
+                                            {% if slide.button_1_text and slide.button_1_link %}
+                                                <div class="button button_1 trans_200">
+                                                    <a href="{{ slide.button_1_link }}">{{ slide.button_1_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                            {% if slide.button_2_text and slide.button_2_link %}
+                                                <div class="button button_2 trans_200">
+                                                    <a href="{{ slide.button_2_link }}">{{ slide.button_2_text }}</a>
+                                                </div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        <!-- Home Slider Dots -->
+        <div class="home_slider_dots">
+            <ul id="home_slider_custom_dots" class="home_slider_custom_dots d-flex flex-row align-items-center justify-content-start">
+                {% for slide in slides %}
+                    <li class="home_slider_custom_dot trans_200 {% if forloop.first %}active{% endif %}"></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Intro Section -->
+<div class="intro">
+    <div class="container">
+        <div class="row">
+            <!-- Intro Content -->
+            <div class="col-lg-6 intro_col">
+                <div class="intro_content">
+                    <div class="section_title_container">
+                        <!-- Subtitle -->
+                        {% comment %} <div class="section_subtitle">{% trans "this is dr Natour " %}</div> {% endcomment %}
+                    
+                        <!-- Main Title -->
+                        <div class="section_title">
+                            <h2>{% trans "Welcome to our Clinic" %}</h2>
+                        </div>
+                    </div>
+                    
+                    <!-- Introductory Text -->
+                    <div class="intro_text">
+                        <p>
+                            {% trans "Enjoy a unique beauty experience in a warm and comfortable environment. Our team is dedicated to providing you with the best cosmetic solutions that enhance your beauty and give you a sense of satisfaction and confidence."%}
+                        </p>
+                    </div>
+                    
+                </div>
+            </div>
+          
+        </div>
+    </div>
+</div>
+
+
+<div class="cta">
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="cta_container d-flex flex-lg-row flex-column align-items-lg-center align-items-start justify-content-start">
+                    <div class="cta_content">
+                        <div class="cta_title">{% trans "Make your appointment today!" %}</div>
+                        {% comment %} <div class="cta_text">{% trans "Etiam ac erat ut enim maximus accumsan vel ac nisl" %}</div> {% endcomment %}
+                    </div>
+                    <div class="cta_phone ml-lg-auto">
+                        <a href="https://wa.me/972504538833" class="text-white text-decoration-none" target="_blank">
+                            {% trans "+972 50-453-8833" %}
+                        </a>
+                    </div>
+                                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Services Section -->
+<div class="services py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col text-center">
+                <div class="section_title_container mb-5">
+                    <div class="section_subtitle text-primary mb-2">{% trans 'Services'%}</div>
+                    <div class="section_title"><h2>{% trans 'Special Services'%}</h2></div>
+                </div>
+            </div>
+        </div>
+        <div class="row services_row">
+            {% for service in service %}
+                <div class="col-xl-4 col-md-6 service_col">
+                    <div class="service text-center shadow-lg rounded-lg p-4 mb-5 hover-effect">
+                        <div class="image_container mb-4">
+                            <div class="image_circle">
+                                <img src="{{ service.icon.url }}" alt="{{ service.name }}" class="service-img">
+                            </div>
+                        </div>
+                        <div class="service_title mb-3 fw-bold">{{ service.name }}</div>
+                        <div class="service_text mb-3">
+                            <p>{{ service.description }}</p>
+                        </div>
+                        <div class="service_price mb-3 text-primary fw-bold">₪{{ service.price }}</div>
+                        <div class="button_container">
+                            <a href="{% url 'services:order_summary' service.id %}" class="button button_1 intro_button trans_200">{% trans 'Book Now' %} </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<style>
+
+
+    
+/* أنماط لتحسين شكل الخدمات والصور */
+.services {
+    background-color: #f9fbff;
+}
+.section_subtitle {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+.section_title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    position: relative;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+.section_title h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    border-radius: 10px;
+}
+.service {
+    transition: all 0.4s ease;
+    border: none;
+    background-color: white;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    border-radius: 15px;
+    overflow: hidden;
+}
+.service:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+.service:hover:before {
+    opacity: 1;
+}
+.hover-effect:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15) !important;
+}
+/* تصميم جديد للصور - طريقة Circle Image مع تأثيرات ومسافة أكبر */
+.image_container {
+    position: relative;
+    height: 220px; /* زيادة الارتفاع لإبعاد الصورة */
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0; /* إضافة مسافة حول الصورة */
+}
+.image_circle {
+    width: 200px; /* تقليل حجم الدائرة قليلاً */
+    height: 250px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(37, 117, 252, 0.2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.5s ease;
+    border: 5px solid rgba(255, 255, 255, 0.9);
+}
+.image_circle:before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    z-index: 1;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+.service:hover .image_circle:before {
+    opacity: 1;
+}
+.service:hover .image_circle {
+    box-shadow: 0 15px 35px rgba(37, 117, 252, 0.4);
+    transform: scale(1.05);
+}
+.service-img {
+    width: 85%; /* تقليل حجم الصورة داخل الدائرة */
+    height: 85%;
+    object-fit: contain; /* تغيير من cover إلى contain لإظهار الصورة كاملة */
+    transition: all 0.5s ease;
+    transform: scale(0.95);
+}
+.service:hover .service-img {
+    transform: scale(1);
+}
+/* باقي الأنماط */
+.service_title {
+    font-size: 1.4rem;
+    color: #333;
+    position: relative;
+    padding-bottom: 12px;
+    margin-top: 10px; /* زيادة المسافة بين الصورة والعنوان */
+}
+.service_title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, #6a11cb, #2575fc);
+}
+.service_text {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.service_price {
+    font-size: 1.8rem;
+    background: -webkit-linear-gradient(#6a11cb, #2575fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.shadow-lg {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.rounded-lg {
+    border-radius: 15px;
+}
+.button_1 {
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.button_1:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(135deg, #5a0eb0 0%, #1e65d8 100%);
+    transition: all 0.4s ease;
+    z-index: -1;
+}
+.button_1:hover {
+    color: white;
+    box-shadow: 0 7px 15px rgba(37, 117, 252, 0.4);
+}
+.button_1:hover:before {
+    width: 100%;
+}
+</style>
+
+<!-- Extra Section -->
+<div class="extra">
+    <div class="parallax_background parallax-window" data-parallax="scroll" data-image-src="{% static 'images/why_1.JPG' %}" data-speed="0.8"></div>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <div class="extra_container d-flex flex-row align-items-start justify-content-end">
+                    <div class="extra_content">
+                        <div class="extra_disc d-flex flex-row align-items-end justify-content-start">
+                            
+                            
+                            <div style="color: #D4378F;">50<span>%</span></div>
+
+                                <div>{% trans "Discount" %} {% trans "soon" %}</div>
+                            </div>
+                            <div class="extra_title">{% trans "Special Offer" %}</div>
+                            <div class="extra_text">
+                            </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+{% endblock body %}
+
+
+from django.shortcuts import render,get_object_or_404,redirect
+from .models import Slide
+from .models import DiscountOffer
+from services.models import SpecialService  # استيراد النموذج SpecialService
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from .models import WhyChooseUs,Service
+from accounts.views import Profile
+# Create your views here.
+
+from django.shortcuts import get_object_or_404, render
+from .models import Slide, WhyChooseUs
+
+
+def home(request):
+    slides = Slide.objects.filter(is_active=True).order_by('id')
+
+    # Fetch only the first active WhyChooseUs record
+    why_choose_us = WhyChooseUs.objects.filter(is_active=True).first()
+
+    service = Service.objects.filter(is_active=True)[:2]
+
+    # الحصول على أول عرض نشط فقط
+    try:
+        discount_offer = DiscountOffer.objects.get(is_active=True)
+    except DiscountOffer.DoesNotExist:
+        discount_offer = None
+
+    return render(request, 'home/home.html', {
+        'slides': slides,
+        'why_choose_us': why_choose_us,  # Pass a single object or None
+        'service': service,
+        'discount_offer': discount_offer
+    })
+
+
+@login_required
+def order_summary(request, service_id):
+    # جلب بيانات الخدمة باستخدام معرف الخدمة
+    service = get_object_or_404(SpecialService, id=service_id)
+    
+    # التحقق من وجود مالك للخدمة
+    doctor_name = service.owner.name if service.owner else "Not Assigned"
+
+    # حساب السعر الإجمالي
+    total_price = float(service.price)  # تحويل السعر إلى float
+
+    # إضافة السعر الإجمالي إلى جلسة المستخدم
+    request.session['total_price'] = total_price
+
+    context = {
+        'doctor_name': doctor_name,
+        'service': service,
+        'total_price': total_price,
+    }
+    return render(request, 'services/order_summary.html', context)

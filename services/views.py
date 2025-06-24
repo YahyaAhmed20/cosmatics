@@ -50,15 +50,115 @@ def order_summary(request, service_slug):
     return render(request, 'services/order_summary.html', context)
 # services/views.py
 
+import stripe
+from django.conf import settings
+from django.shortcuts import render, redirect
+from django.views.decorators.csrf import csrf_exempt
+import requests
+from .models import Payment  # نموذج الدفع الخاص بك
+
+stripe.api_key = settings.STRIPE_SECRET_KEY
+
+def get_exchange_rate(from_currency):
+    try:
+        response = requests.get(f'https://api.exchangerate.host/latest?base={from_currency}')
+        data = response.json()
+        return data['rates'].get('ILS', 1)
+    except Exception:
+        return 1
+
 def payment(request):
-    # جلب السعر الإجمالي من الجلسة
-    total_price = request.session.get('total_price', 0)  # إذا لم يكن موجودًا، استخدم القيمة الافتراضية 0
+    total_price_ils = request.session.get('total_price', 0)
+    return render(request, 'services/payment.html', {
+        'total_price': total_price_ils,
+        'STRIPE_PUBLIC_KEY': settings.STRIPE_PUBLIC_KEY
+    })
 
-    # التأكد من أن القيمة عدد صحيح أو عشري
-    if isinstance(total_price, float):
-        total_price = round(total_price, 2)  # تقريب السعر إلى رقمين عشريين
+@csrf_exempt
+def create_payment_intent(request):
+    if request.method == 'POST':
+        total_price_ils = request.session.get('total_price', 0)
+        currency = request.POST.get('currency', 'USD')
 
-    return render(request, 'services/payment.html', {'total_price': total_price})
+        try:
+            exchange_rate = get_exchange_rate(currency)
+            amount_in_currency = round(total_price_ils / exchange_rate, 2)
+
+            intent = stripe.PaymentIntent.create(
+                amount=int(amount_in_currency * 100),
+                currency=currency.lower(),
+                metadata={"integration_check": "accept_a_payment"},
+            )
+            return JsonResponse({'clientSecret': intent.client_secret})
+        except Exception as e:
+            return JsonResponse({'error': str(e)}, status=400)
+    return JsonResponse({'error': 'Invalid request'}, status=400)
+
+@csrf_exempt
+def payment_success(request):
+    if request.method == 'POST':
+        total_price_ils = request.session.get('total_price', 0)
+        payment_intent_id = request.POST.get('payment_intent_id')
+        amount = request.POST.get('amount')
+        currency = request.POST.get('currency')
+
+        Payment.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            amount_usd=amount,
+            amount_ils=total_price_ils,
+            transaction_id=payment_intent_id,
+            status='success'
+        )
+
+        return JsonResponse({'status': 'success'})
+
+
+@csrf_exempt
+def stripe_webhook(request):
+    payload = request.body
+    sig_header = request.META.get('HTTP_STRIPE_SIGNATURE')
+    endpoint_secret = settings.STRIPE_WEBHOOK_SECRET
+
+    try:
+        # التحقق من التوقيع للتحقق من أن الحدث جاء من Stripe
+        event = stripe.Webhook.construct_event(payload, sig_header, endpoint_secret)
+    except ValueError as e:
+        return HttpResponse(status=400)  # خطأ في التحميل
+    except stripe.error.SignatureVerificationError as e:
+        return HttpResponse(status=400)  # خطأ في التوقيع
+
+    # التعامل مع الحدث الخاص بالدفع الناجح
+    if event['type'] == 'payment_intent.succeeded':
+        intent = event['data']['object']
+        print("✅ Payment succeeded:", intent['id'])
+
+        # تحديث حالة الدفع في قاعدة البيانات أو فعل أي خطوة لازمة
+        # هنا ممكن تستخدم بيانات مثل transaction_id و user
+        # تأكد من تحديث حالة الدفع أو إرسال إشعار للمستخدم
+        try:
+            payment = Payment.objects.get(transaction_id=intent['id'])
+            payment.status = 'success'
+            payment.save()
+        except Payment.DoesNotExist:
+            print("Payment record not found")
+
+    # التعامل مع حالة الفشل
+    elif event['type'] == 'payment_intent.payment_failed':
+        print("❌ Payment failed!")
+
+    return HttpResponse(status=200)
+def payment_reports(request):
+    payments = Payment.objects.all().order_by('-created_at')
+    return render(request, 'services/payment_reports.html', {'payments': payments})
+
+
+# views.py
+
+from django.http import HttpResponse, JsonResponse
+from django.template.loader import render_to_string
+from xhtml2pdf import pisa
+from .models import Payment
+
 
 @login_required
 def payment_success(request):
@@ -92,6 +192,3 @@ def payment_success(request):
 def my_bookings(request):
     bookings = Booking.objects.filter(user=request.user, is_paid=True).order_by('-created_at')
     return render(request, 'services/my_bookings.html', {'bookings': bookings})
-
-
-

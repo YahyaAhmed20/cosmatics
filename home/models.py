@@ -1,7 +1,8 @@
 # models.py
 from django.db import models
 from django.utils.translation import gettext_lazy as _
-
+from django.utils.text import slugify
+from django.utils.crypto import get_random_string
 class Slide(models.Model):
     title = models.CharField(max_length=255, verbose_name=_("Title"))
     subtitle = models.CharField(max_length=255, verbose_name=_("Subtitle"))
@@ -89,6 +90,11 @@ class Service(models.Model):
     icon = models.ImageField(upload_to='service_icons/', verbose_name="الأيقونة")
     is_active = models.BooleanField(default=True, verbose_name="نشط؟")
 
+    slug = models.SlugField(unique=True, blank=True, null=True, help_text="Auto-generated slug for URLs")
+
+ 
+    
+    
     
 
     def __str__(self):
@@ -97,6 +103,29 @@ class Service(models.Model):
     class Meta:
         verbose_name = "خدمة"
         verbose_name_plural = "الخدمات"
+        
+    def upload_to(self, filename):
+        """Define the upload path for images using the slug (if applicable)."""
+        return f"special_service_images/{self.slug}/{filename}"
+
+    def generate_unique_slug(self, new_slug=None):
+        """Generate a unique slug based on the service name."""
+        if new_slug is not None:
+            slug = new_slug
+        else:
+            slug = slugify(self.name)  # استخدام حقل name من Service
+        klass = self.__class__
+        qs_exists = klass.objects.filter(slug=slug).exists()
+        if qs_exists:
+            new_slug = f"{slug}-{get_random_string(length=4)}"
+            return self.generate_unique_slug(new_slug=new_slug)
+        return slug
+
+    def save(self, *args, **kwargs):
+        """Automatically generate a slug if not provided."""
+        if not self.slug:
+            self.slug = self.generate_unique_slug()
+        super().save(*args, **kwargs)
         
         
 class DiscountOffer(models.Model):

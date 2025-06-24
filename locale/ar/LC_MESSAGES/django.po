@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: إصدار الحزمة\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-04 22:37+0300\n"
+"POT-Creation-Date: 2025-05-08 21:25+0300\n"
 "PO-Revision-Date: سنة-شهر-يوم ساعة:دقيقة+المنطقة\n"
 "Last-Translator: الاسم الكامل <EMAIL@ADDRESS>\n"
 "Language-Team: اللغة <LL@li.org>\n"
@@ -129,31 +129,31 @@ msgstr "أدخل رسالتك"
 msgid "Send Message"
 msgstr "أرسل الرسالة"
 
-#: .\home\models.py:6
+#: .\home\models.py:7
 msgid "Title"
 msgstr "العنوان"
 
-#: .\home\models.py:7
+#: .\home\models.py:8
 msgid "Subtitle"
 msgstr "العنوان الفرعي"
 
-#: .\home\models.py:8
+#: .\home\models.py:9
 msgid "Description"
 msgstr "الوصف"
 
-#: .\home\models.py:9
+#: .\home\models.py:10
 msgid "Image"
 msgstr "الصورة"
 
-#: .\home\models.py:10
+#: .\home\models.py:11
 msgid "Is Active?"
 msgstr "هل هو نشط؟"
 
-#: .\home\models.py:16
+#: .\home\models.py:17
 msgid "Slide"
 msgstr "شريحة"
 
-#: .\home\models.py:17
+#: .\home\models.py:18
 msgid "Slides"
 msgstr "شرائح"
 
@@ -223,14 +223,11 @@ msgstr "الموعد:"
 msgid "Appointment will be set by admin"
 msgstr "سيتم تحديد الموعد من قبل الإدارة"
 
-
 #: .\services\templates\services\my_bookings.html:26
 msgid "You have no bookings yet."
 msgstr "ليس لديك أي حجوزات بعد."
 
-
 #: .\services\templates\services\order_summary.html:9
-#: .\services\templates\services\payment.html:19
 msgid "Order Summary"
 msgstr "ملخص الطلب"
 
@@ -262,33 +259,53 @@ msgstr "المتابعة إلى الدفع"
 msgid "Back To Services"
 msgstr "العودة إلى الخدمات"
 
-#: .\services\templates\services\payment.html:9
+#: .\services\templates\services\payment.html:8
 msgid "Complete Your Payment"
 msgstr "أكمل دفعتك"
 
+#: .\services\templates\services\payment.html:9
 
-#: .\services\templates\services\payment.html:10
-msgid "Secure checkout with PayPal"
-msgstr "الدفع الآمن عبر PayPal"
+msgid "Secure checkout with Stripe"
+msgstr "الدفع الآمن مع Stripe"
 
-#: .\services\templates\services\payment.html:20
-msgid "Secure"
-msgstr "آمن"
+#: .\services\templates\services\payment.html:22
+msgid "Amount (ILS)"
+msgstr "المبلغ (شيكل)"
 
-#: .\services\templates\services\payment.html:23
-msgid "Total Amount"
-msgstr "المبلغ الإجمالي"
+#: .\services\templates\services\payment.html:27
+msgid "Select Currency"
+msgstr "اختر العملة"
+
+#: .\services\templates\services\payment.html:36
+msgid "Card Information"
+msgstr "معلومات البطاقة"
+
+#: .\services\templates\services\payment.html:41
+msgid "Pay Now"
+msgstr "ادفع الآن"
+
+#: .\services\templates\services\payment.html:57
+msgid "Success"
+msgstr "النجاح"
+
+#: .\services\templates\services\payment.html:58
+#, fuzzy
+#| msgid "Payment Successful!"
+msgid "Payment successful!"
+msgstr "تم الدفع بنجاح!"
+
+#: .\services\templates\services\payment.html:59
+msgid "Error"
+msgstr "خطأ"
 
 #: .\services\templates\services\payment_success.html:9
 msgid "Payment Successful!"
 msgstr "تم الدفع بنجاح!"
 
-
 #: .\services\templates\services\payment_success.html:10
 msgid ""
 "Thank you for your payment. Your transaction has been completed successfully."
 msgstr "شكرًا لك على الدفع. تم إكمال معاملتك بنجاح."
-
 
 #: .\services\templates\services\payment_success.html:11
 msgid "Return to Home"
@@ -320,7 +337,6 @@ msgstr "العودة إلى الخدمات"
 msgid "Login"
 msgstr "تسجيل الدخول"
 
-
 #: .\templates\account\login.html:17
 msgid "Oops!"
 msgstr "عفواً!"
@@ -329,12 +345,12 @@ msgstr "عفواً!"
 msgid "Your username and password didn't match. Please try again."
 msgstr "اسم المستخدم وكلمة المرور غير متطابقين. يرجى المحاولة مرة أخرى."
 
-
 #: .\templates\account\login.html:25
 msgid ""
 "Your account doesn't have access to this page. Please login with an "
 "authorized account."
-msgstr "حسابك لا يملك صلاحية الوصول لهذه الصفحة. يرجى تسجيل الدخول بحساب مصرح له."
+msgstr ""
+"حسابك لا يملك صلاحية الوصول لهذه الصفحة. يرجى تسجيل الدخول بحساب مصرح له."
 
 #: .\templates\account\login.html:29
 msgid "Please login to access this page."
@@ -351,7 +367,6 @@ msgstr "أو"
 #: .\templates\account\login.html:53
 msgid "Sign in with "
 msgstr "تسجيل الدخول باستخدام"
-
 
 #: .\templates\account\login.html:56
 msgid "Sign in with Google"
@@ -422,6 +437,12 @@ msgstr "تسجيل الدخول"
 #: .\templates\parts\navbar.html:117
 msgid "Select Language"
 msgstr ""
+
+#~ msgid "Secure"
+#~ msgstr "آمن"
+
+#~ msgid "Total Amount"
+#~ msgstr "المبلغ الإجمالي"
 
 #~ msgid "Learn About Our Commitment to Excellence"
 #~ msgstr "تعرف على التزامنا بالتميز"
