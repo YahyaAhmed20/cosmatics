@@ -39,15 +39,25 @@
                     <input type="hidden" name="next" value="{{ next }}">
                 </form>
                 
-                <div class="text-center mt-3">
-                    <a href="" class="text-muted">{% trans "Forgot your password?" %}</a>
-                </div>
-                
+             
                 <div class="separator my-4">
                     <div class="line"></div>
                     <div class="separator-text">{% trans "or" %}</div>
                     <div class="line"></div>
                 </div>
+
+
+                  <div class="text-center mt-3">
+                    <p class="text-muted">{% trans "Make Your Account ? " %} <a href="{% url 'account_signup' %}">{% trans "Signup Here" %}</a></p>
+                </div>
+                {% comment %} Make Your Account ? Signup Here {% endcomment %}
+
+                    <div class="separator my-4">
+                    <div class="line"></div>
+                    <div class="separator-text">{% trans "or" %}</div>
+                    <div class="line"></div>
+                </div>
+                
                 
                 <div class="social-login text-center">
                     <p class="mb-3">{% trans "Sign in with "%}</p>
