@@ -36,6 +36,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "www.natour.clinic",
+    'natour.clinic',
 ]
 # ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
 CSRF_TRUSTED_ORIGINS = [
@@ -280,12 +281,13 @@ SOCIALACCOUNT_PROVIDERS = {
     }
 }
 # شيلها عشان تشغل gmail علي python
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
+# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
 # ,
 #         'SCOPE': ['profile', 'email'],
 #         'AUTH_PARAMS': {'access_type': 'online'},
 
 
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # بهذه الإعدادات الجديدة:
