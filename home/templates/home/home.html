@@ -1,13 +1,25 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block body %}
 {% load i18n %}
 
+{% block title %}מרפאת ד"ר נאטור | מרכז לאסתטיקה וטיפוח העור{% endblock %}
 
+{% block meta_description %}
+גלה את שירותי האסתטיקה וטיפוח העור במרפאת ד"ר נאטור. אנו מציעים את הפתרונות האסתטיים הטובים ביותר כדי לחזק את הביטחון העצמי שלך בסביבה נוחה וחמה.
+{% endblock %}
+
+{% block meta_keywords %}
+אסתטיקה, מרפאה, עור, מרפאת ד"ר נאטור, שירותי אסתטיקה, טיפוח העור
+{% endblock %}
+
+{% block body %}
+    <h1>ברוך הבא למרפאת ד"ר נאטור</h1>
+    <p>אנו מציעים את שירותי האסתטיקה והטיפוח המתקדמים ביותר לעור שלך.</p>
 
 
 <!-- Home Slider -->
-<div class="home">
+<!-- Home Slider -->
+<div class="home mt-5"> <!-- mt-5 = margin-top 3rem -->
     <div class="home_slider_container">
         <div class="owl-carousel owl-theme home_slider">
             {% for slide in slides %}
@@ -53,6 +65,7 @@
         </div>
     </div>
 </div>
+
 
 <!-- Intro Section -->
 <div class="intro">

@@ -1,0 +1,438 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-09-15 16:17+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+#: .\about\templates\about\about.html:15
+msgid "About Us"
+msgstr ""
+
+#: .\about\templates\about\about.html:31
+msgid "Why Choose Us"
+msgstr ""
+
+#: .\about\templates\about\about.html:32
+msgid "Your Health Is Our Priority"
+msgstr ""
+
+#: .\about\templates\about\about.html:38
+msgid ""
+"We are committed to providing the highest quality medical services and care "
+"to our patients. Our dedicated team of healthcare professionals works "
+"tirelessly to ensure your well-being and comfort."
+msgstr ""
+
+#: .\about\templates\about\about.html:49
+msgid "High-quality medical services"
+msgstr ""
+
+#: .\about\templates\about\about.html:50
+msgid "We provide top-tier healthcare that meets international standards."
+msgstr ""
+
+#: .\about\templates\about\about.html:60
+msgid "Experienced medical team"
+msgstr ""
+
+#: .\about\templates\about\about.html:61
+msgid "Our doctors and staff have years of experience in their specialties."
+msgstr ""
+
+#: .\about\templates\about\about.html:70
+msgid "Patient satisfaction guaranteed"
+msgstr ""
+
+#: .\about\templates\about\about.html:71
+msgid "Your comfort and results are our top priority."
+msgstr ""
+
+#: .\about\templates\about\about.html:80
+msgid "Fast and reliable support"
+msgstr ""
+
+#: .\about\templates\about\about.html:81
+msgid "We're always available to answer your questions and concerns."
+msgstr ""
+
+#: .\about\templates\about\about.html:96
+msgid "Many years of experience"
+msgstr ""
+
+#: .\about\templates\about\about.html:110
+msgid "Expert Care"
+msgstr ""
+
+#: .\about\templates\about\about.html:111
+msgid "Meet Our Doctor"
+msgstr ""
+
+#: .\about\templates\about\about.html:113
+msgid ""
+"Our experienced doctor is committed to providing you with the highest "
+"quality care and personalized treatment plans."
+msgstr ""
+
+#: .\about\templates\about\about.html:130
+msgid "Consult Now"
+msgstr ""
+
+#: .\about\templates\about\about.html:133
+msgid "Phone number not available"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:44 .\templates\parts\footer.html:89
+#: .\templates\parts\navbar.html:24 .\templates\parts\navbar.html:112
+msgid "Contact"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:84
+msgid "Get in Touch"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:94
+#: .\contact\templates\contact\contact.html:95
+msgid "Enter Your Subject"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:102
+#: .\contact\templates\contact\contact.html:103
+msgid "Enter Your email"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:110
+#: .\contact\templates\contact\contact.html:111
+msgid "Enter Your Message"
+msgstr ""
+
+#: .\contact\templates\contact\contact.html:116
+msgid "Send Message"
+msgstr ""
+
+#: .\home\models.py:7
+msgid "Title"
+msgstr ""
+
+#: .\home\models.py:8
+msgid "Subtitle"
+msgstr ""
+
+#: .\home\models.py:9
+msgid "Description"
+msgstr ""
+
+#: .\home\models.py:10
+msgid "Image"
+msgstr ""
+
+#: .\home\models.py:11
+msgid "Is Active?"
+msgstr ""
+
+#: .\home\models.py:17
+msgid "Slide"
+msgstr ""
+
+#: .\home\models.py:18
+msgid "Slides"
+msgstr ""
+
+#: .\home\templates\home\home.html:75 .\media\old.txt:396 .\media\old.txt:752
+msgid "Welcome to our Clinic"
+msgstr ""
+
+#: .\home\templates\home\home.html:82 .\media\old.txt:403 .\media\old.txt:759
+msgid ""
+"Enjoy a unique beauty experience in a warm and comfortable environment. Our "
+"team is dedicated to providing you with the best cosmetic solutions that "
+"enhance your beauty and give you a sense of satisfaction and confidence."
+msgstr ""
+
+#: .\home\templates\home\home.html:100 .\media\old.txt:421 .\media\old.txt:777
+msgid "Make your appointment today!"
+msgstr ""
+
+#: .\home\templates\home\home.html:106 .\media\old.txt:427 .\media\old.txt:783
+msgid "+972 50-453-8833"
+msgstr ""
+
+#: .\home\templates\home\home.html:120 .\media\old.txt:441 .\media\old.txt:797
+#: .\services\templates\services\services.html:17
+#: .\templates\parts\footer.html:88 .\templates\parts\navbar.html:23
+#: .\templates\parts\navbar.html:111
+msgid "Services"
+msgstr ""
+
+#: .\home\templates\home\home.html:121 .\media\old.txt:442 .\media\old.txt:798
+msgid "Special Services"
+msgstr ""
+
+#: .\home\templates\home\home.html:140 .\media\old.txt:461 .\media\old.txt:817
+#: .\services\templates\services\services_category.html:230
+msgid "Book Now"
+msgstr ""
+
+#: .\home\templates\home\home.html:342 .\media\old.txt:663 .\media\old.txt:1019
+msgid "Discount"
+msgstr ""
+
+#: .\home\templates\home\home.html:342 .\media\old.txt:663 .\media\old.txt:1019
+msgid "soon"
+msgstr ""
+
+#: .\home\templates\home\home.html:344 .\media\old.txt:665 .\media\old.txt:1021
+msgid "Special Offer"
+msgstr ""
+
+#: .\media\old.txt:9 .\services\templates\services\payment.html:8
+msgid "Complete Your Payment"
+msgstr ""
+
+#: .\media\old.txt:10
+msgid "Secure checkout with PayPal"
+msgstr ""
+
+#: .\media\old.txt:19 .\services\templates\services\order_summary.html:9
+msgid "Order Summary"
+msgstr ""
+
+#: .\media\old.txt:20
+msgid "Secure"
+msgstr ""
+
+#: .\media\old.txt:23
+msgid "Total Amount"
+msgstr ""
+
+#: .\services\templates\services\my_bookings.html:6
+#: .\templates\parts\navbar.html:78 .\templates\parts\navbar.html:145
+msgid "My Bookings"
+msgstr ""
+
+#: .\services\templates\services\my_bookings.html:13
+msgid "Paid:"
+msgstr ""
+
+#: .\services\templates\services\my_bookings.html:15
+msgid "Appointment:"
+msgstr ""
+
+#: .\services\templates\services\my_bookings.html:19
+msgid "Appointment will be set by admin"
+msgstr ""
+
+#: .\services\templates\services\my_bookings.html:26
+msgid "You have no bookings yet."
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:14
+msgid "Service Details"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:15
+msgid "Doctor Name"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:16
+msgid "Service Name"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:17
+msgid "Price"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:18
+msgid "Total Price"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:25
+msgid "Proceed to Checkout"
+msgstr ""
+
+#: .\services\templates\services\order_summary.html:27
+msgid "Back To Services"
+msgstr ""
+
+#: .\services\templates\services\payment.html:9
+msgid "Secure checkout with Stripe"
+msgstr ""
+
+#: .\services\templates\services\payment.html:22
+msgid "Amount (ILS)"
+msgstr ""
+
+#: .\services\templates\services\payment.html:27
+msgid "Select Currency"
+msgstr ""
+
+#: .\services\templates\services\payment.html:36
+msgid "Card Information"
+msgstr ""
+
+#: .\services\templates\services\payment.html:41
+msgid "Pay Now"
+msgstr ""
+
+#: .\services\templates\services\payment.html:57
+msgid "Success"
+msgstr ""
+
+#: .\services\templates\services\payment.html:58
+msgid "Payment successful!"
+msgstr ""
+
+#: .\services\templates\services\payment.html:59
+msgid "Error"
+msgstr ""
+
+#: .\services\templates\services\payment_success.html:9
+msgid "Payment Successful!"
+msgstr ""
+
+#: .\services\templates\services\payment_success.html:10
+msgid ""
+"Thank you for your payment. Your transaction has been completed successfully."
+msgstr ""
+
+#: .\services\templates\services\payment_success.html:11
+msgid "Return to Home"
+msgstr ""
+
+#: .\services\templates\services\services.html:51
+msgid "Categories"
+msgstr ""
+
+#: .\services\templates\services\services.html:52
+msgid "Browse by Category"
+msgstr ""
+
+#: .\services\templates\services\services.html:72
+msgid "View Services"
+msgstr ""
+
+#: .\services\templates\services\services_category.html:237
+msgid "No services found in this category."
+msgstr ""
+
+#: .\services\templates\services\services_category.html:245
+msgid "Back to Categories"
+msgstr ""
+
+#: .\templates\account\login.html:13 .\templates\account\login.html:38
+msgid "Login"
+msgstr ""
+
+#: .\templates\account\login.html:17
+msgid "Oops!"
+msgstr ""
+
+#: .\templates\account\login.html:17
+msgid "Your username and password didn't match. Please try again."
+msgstr ""
+
+#: .\templates\account\login.html:25
+msgid ""
+"Your account doesn't have access to this page. Please login with an "
+"authorized account."
+msgstr ""
+
+#: .\templates\account\login.html:29
+msgid "Please login to access this page."
+msgstr ""
+
+#: .\templates\account\login.html:46 .\templates\account\login.html:59
+#: .\templates\account\signup.html:29
+msgid "or"
+msgstr ""
+
+#: .\templates\account\login.html:52
+msgid "Make Your Account ? "
+msgstr ""
+
+#: .\templates\account\login.html:52
+msgid "Signup Here"
+msgstr ""
+
+#: .\templates\account\login.html:65
+msgid "Sign in with "
+msgstr ""
+
+#: .\templates\account\login.html:68
+msgid "Sign in with Google"
+msgstr ""
+
+#: .\templates\account\signup.html:13 .\templates\account\signup.html:19
+#: .\templates\parts\navbar.html:91 .\templates\parts\navbar.html:158
+msgid "Sign Up"
+msgstr ""
+
+#: .\templates\account\signup.html:24
+msgid "Already have an account?"
+msgstr ""
+
+#: .\templates\account\signup.html:24
+msgid "Login here"
+msgstr ""
+
+#: .\templates\account\signup.html:36
+msgid "Sign up with Google"
+msgstr ""
+
+#: .\templates\parts\footer.html:18
+msgid ""
+"A fully integrated cosmetic clinic offering the latest technologies in skin "
+"care, fillers, Botox, laser hair removal, and facial contouring. We care "
+"about your beauty and guarantee you the best results with the highest "
+"standards of safety and quality."
+msgstr ""
+
+#: .\templates\parts\footer.html:26
+msgid "Contact Info"
+msgstr ""
+
+#: .\templates\parts\footer.html:49
+msgid "Our Location"
+msgstr ""
+
+#: .\templates\parts\footer.html:63
+msgid "Follow Us"
+msgstr ""
+
+#: .\templates\parts\footer.html:86 .\templates\parts\navbar.html:21
+#: .\templates\parts\navbar.html:109
+msgid "Home"
+msgstr ""
+
+#: .\templates\parts\footer.html:87 .\templates\parts\navbar.html:22
+#: .\templates\parts\navbar.html:110
+msgid "About us"
+msgstr ""
+
+#: .\templates\parts\navbar.html:75 .\templates\parts\navbar.html:142
+msgid "Profile"
+msgstr ""
+
+#: .\templates\parts\navbar.html:83 .\templates\parts\navbar.html:152
+msgid "Logout"
+msgstr ""
+
+#: .\templates\parts\navbar.html:90 .\templates\parts\navbar.html:157
+msgid "Log in"
+msgstr ""
+
+#: .\templates\parts\navbar.html:117
+msgid "Select Language"
+msgstr ""
