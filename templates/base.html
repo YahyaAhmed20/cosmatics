@@ -14,12 +14,68 @@
     <meta name="keywords" content="בוטוקס מצרים, חומצה היאלורונית, מילוי שפתיים, עיצוב לסת, רדיאס, סקולפטרה, טיפול לעיניים, פלזמה לשיער, קריזמה לפנים, סופר הידרו, הסרת שיער בלייזר מצרים">
     {% endblock %}
     
-    <!-- Open Graph (לרשתות חברתיות) -->
+        {% block og_tags %}
+<!-- Open Graph (לרשתות חברתיות) -->
     <meta property="og:title" content="מרפאת נטור - בוטוקס, פילרים והסרת שיער בלייזר">
     <meta property="og:description" content="גלו טיפולי בוטוקס, פילרים, הסרת שיער בלייזר וטיפולי עור מתקדמים במרפאת נטור.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.natour.clinic/">
     <meta property="og:image" content="{% static 'images/og-default.jpg' %}">
+
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:type" content="website">
+        {% endblock %}
+
+
+
+
+
+      <!-- Schema Markup -->
+{% block schema %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MedicalBusiness",
+  "name": "Natour Clinic",
+  "url": "https://www.natour.clinic/",
+  "logo": "{% static 'images/logo.png' %}",
+  "description": [
+    {
+      "@value": "Natour Clinic offers Botox, Fillers, Laser Hair Removal, Skin Treatments, and advanced Cosmetic services in Israel.",
+      "@language": "en"
+    },
+    {
+      "@value": "מרפאת נאטור מציעה טיפולי בוטוקס, פילרים, הסרת שיער בלייזר, טיפולי עור מתקדמים ושירותים קוסמטיים בישראל.",
+      "@language": "he"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressCountry": "IL",
+    "addressLocality": "Tel Aviv",
+    "postalCode": "61000",
+    "streetAddress": "123 Clinic Street"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+972-50-123-4567",
+    "contactType": "Customer Service",
+    "areaServed": "IL"
+  },
+  "medicalSpecialty": [
+    "CosmeticSurgery",
+    "Dermatology"
+  ],
+  "sameAs": [
+    "https://www.facebook.com/natour.clinic",
+    "https://www.instagram.com/natour.clinic"
+  ]
+}
+</script>
+{% endblock %}
+
+
+
 
 
     <!-- Stylesheets -->
