@@ -3,6 +3,9 @@ from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import set_language
+from django.contrib.sitemaps.views import sitemap
+from .sitemaps import StaticViewSitemap  # استيراد الـ sitemap
+from home.views import robots_txt
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -22,6 +25,10 @@ urlpatterns = [
     path('contact-us/', include('contact.urls', namespace='contact')),
     path('', include('home.urls', namespace='home')),
     
+    
+    path('sitemap.xml', sitemap, {'sitemaps': {'static': StaticViewSitemap}}, name='django.contrib.sitemaps.views.sitemap'),
+    # Robots.txt
+    path('robots.txt', robots_txt, name='robots'),
     
     
 ]

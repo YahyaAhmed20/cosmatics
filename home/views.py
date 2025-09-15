@@ -6,6 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import WhyChooseUs,Service
 from accounts.views import Profile
+from django.http import HttpResponse
+
 # Create your views here.
 
 from django.shortcuts import get_object_or_404, render
@@ -56,3 +58,13 @@ def order_summary(request, service_id):
     return render(request, 'services/order_summary.html', context)
 
 
+
+
+
+def robots_txt(request):
+    content = [
+        "User-agent: *",
+        "Allow: /",
+        "Sitemap: https://www.natour.clinic/sitemap.xml"
+    ]
+    return HttpResponse("\n".join(content), content_type="text/plain")
