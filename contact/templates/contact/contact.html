@@ -3,18 +3,19 @@
 {% load i18n %}
 
 {% block title %}
-    צרו קשר עם מרפאת ד"ר נאטור | הזמינו טיפולי אסתטיקה ועור
+    צרו קשר עם מרפאת ד"ר נאטור | בוטוקס, פילרים וטיפולי עור
 {% endblock %}
 
 {% block meta_description %}
-    צרו קשר עם מרפאת ד"ר נאטור עבור בוטוקס, פילרים, טיפולי עור, הסרת שיער בלייזר ועוד. פנו אלינו עוד היום להזמנת תור או לשאלות.
+    צרו קשר עם מרפאת ד"ר נאטור להזמנת טיפולי אסתטיקה מתקדמים: בוטוקס, פילרים, הסרת שיער בלייזר, טיפולי עור ועוד. קבעו תור אונליין או פנו אלינו לשאלות.
 {% endblock %}
 
 {% block meta_keywords %}
-    צרו קשר עם מרפאת ד"ר נאטור, מרפאת בוטוקס מצרים, יצירת קשר עם מרפאת אסתטיקה, יצירת קשר להסרת שיער בלייזר, קביעת תור לפילרים, הזמנת טיפולי עור, שירותי אסתטיקה מצרים, טלפון מרפאת ד"ר נאטור, אימייל מרפאת ד"ר נאטור, מיקום מרפאת ד"ר נאטור
+    צרו קשר עם מרפאת ד"ר נאטור, ד"ר נאטור בוטוקס, פילרים מצרים, יצירת קשר מרפאת אסתטיקה, קביעת תור בוטוקס, הזמנת טיפולי עור, שירותי אסתטיקה, מרפאת אסתטיקה קהיר
 {% endblock %}
 
 {% block body %}
+
 
 
 
@@ -154,4 +155,29 @@
           
         </div>
       </section>
+
+
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "mainEntity": {
+    "@type": "MedicalBusiness",
+    "name": "מרפאת ד\"ר נאטור",
+    "url": "https://yourdomain.com/contact/",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "{{ myinfo.phone_number }}",
+      "contactType": "customer service",
+      "areaServed": "EG",
+      "availableLanguage": ["he", "ar", "en"]
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ myinfo.place }}",
+      "addressCountry": "EG"
+    }
+  }
+}
+</script>
 {% endblock body %}
