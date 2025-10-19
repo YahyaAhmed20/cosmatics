@@ -87,9 +87,7 @@ INSTALLED_APPS = [
 
 CRISPY_TEMPLATE_PACK = 'bootstrap5'
 
-LOGIN_REDIRECT_URL = '/'  # تعديلها حسب المسار المناسب لديك
 # accounts:profile
-LOGOUT_REDIRECT_URL = 'login'  # بعد تسجيل الخروج، يعيد التوجيه إلى صفحة تسجيل الدخول
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 
@@ -167,11 +165,7 @@ DATABASES = {
     }
 }
 
-AUTHENTICATION_BACKENDS = (
-    'django.contrib.auth.backends.ModelBackend',
-    'allauth.account.auth_backends.AuthenticationBackend',
-    
-)
+
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -219,7 +213,7 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
-STATIC_ROOT=os.path.join(BASE_DIR,'static')
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = 'static/'
 STATICFILES_DIRS=[
     os.path.join(BASE_DIR,'project/static')
@@ -239,12 +233,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 
-EMAIL_BACKEND='django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST='smtp.gmail.com'
-EMAIL_HOST_USER ='yahmdh6@gmail.com'
-EMAIL_HOST_PASSWORD='nzmcfxgowwjxlofn'
-EMAIL_USE_TLS =True
-EMAIL_PORT= 587
+
 
 
 
@@ -264,32 +253,30 @@ EMAIL_PORT= 587
 
 
 
+#  'APP': {
+#             'client_id': '667352803940-n2mr6khev2m13givg06tiq6ii1ob3pvf.apps.googleusercontent.com',
+#             'secret': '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',
+#             'key': ''
+#         },
 
-# تحفه 
-ACCOUNT_SIGNUP_FIELDS = ['email*', 'username*', 'password1*', 'password2*']
-ACCOUNT_EMAIL_VERIFICATION = "optional"
-SOCIALACCOUNT_QUERY_EMAIL = True
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'  # أو 'http' حسب استخدامك للـ SSL
 
 SOCIALACCOUNT_PROVIDERS = {
     'google': {
-        'APP': {
-            'client_id': '667352803940-n2mr6khev2m13givg06tiq6ii1ob3pvf.apps.googleusercontent.com',
-            'secret':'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',
-            'key': ''
-        },
         'SCOPE': ['profile', 'email'],
-        'AUTH_PARAMS': {'access_type': 'online'},
+        'AUTH_PARAMS': {
+            'access_type': 'online',
+            'prompt': 'select_account'  # ده بيخليك تختار من الجيميلات
+        },
     }
 }
+
 # شيلها عشان تشغل gmail علي python
-# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
+ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
 # ,
 #         'SCOPE': ['profile', 'email'],
 #         'AUTH_PARAMS': {'access_type': 'online'},
 
 
-SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # بهذه الإعدادات الجديدة:
@@ -304,15 +291,9 @@ SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 
 # حافظ على بقية الإعدادات:
-SITE_ID= 1
+SITE_ID = 1
 
-LOGIN_REDIRECT_URL = '/'
-ACCOUNT_LOGOUT_REDIRECT_URL = '/'
-ACCOUNT_EMAIL_VERIFICATION = 'optional'
-SOCIALACCOUNT_LOGIN_ON_GET = True
 
-ACCOUNT_AUTHENTICATED_REDIRECT_URL = '/'  # إعادة توجيه المستخدمين بعد تسجيل الدخول
-ACCOUNT_SIGNUP_REDIRECT_URL = '/'  # إعادة توجيه المستخدمين بعد التسجيل
 # Stripe Keys
 # STRIPE_PUBLIC_KEY = 'pk_test_51RM8vxHJYJJUXKllTOODjyXlahZ2Ik8msRwzCuwBuOzTw23Bhj7FVsmtJU9ksY2ZyiTGAd8D0Ftp69cY6BInFCEl0034uMfkOS'
 # STRIPE_SECRET_KEY = 'sk_test_51RM8vxHJYJJUXKllbcgdG2GEZZ8UD1vgOzmHF6Cq3qTUbt8eEDNiDdY25a6pM3jY9PvpaOYVbiEhzPVSaFKtVM7q00M6w8WyQ4'
@@ -323,4 +304,42 @@ STRIPE_PUBLIC_KEY = 'pk_test_51RM8vYHY0XhBaODWYkLnJyXppkWg45W0BkH47tC5JM6J0URyIC
 STRIPE_SECRET_KEY = 'sk_test_51RM8vYHY0XhBaODWKDDsBdVeXfU9fFPM6uAlFnhZ5WL9hYWSRHAR8xcyH77hJbTfBzy9IYiQBO205CtPnobF21Sd00Ce8OkaRW'
 STRIPE_WEBHOOK_SECRET ='whsec_f4yt5cUDfeyecFDSzWLFxHBt38DT5DS9'
 
+
+
+CELERY_BROKER_URL = 'redis://redis:6379/0'
+CELERY_RESULT_BACKEND = 'redis://redis:6379/0'
+# CELERY_BROKER_URL = 'redis://localhost:6379/0'
+# CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+
+
+CELERY_ACCEPT_CONTENT = ['json']
+CELERY_TASK_SERIALIZER = 'json'
+CELERY_RESULT_SERIALIZER = 'json'
+CELERY_TIMEZONE = 'Africa/Cairo'
+# Email
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'yahmdh6@gmail.com'
+EMAIL_HOST_PASSWORD = 'yyzorlrzozppdpsc'
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+SOCIALACCOUNT_LOGIN_ON_GET = True
+SOCIALACCOUNT_AUTO_SIGNUP = True
+
+SOCIALACCOUNT_EMAIL_VERIFICATION = "none"
+
+SOCIALACCOUNT_ADAPTER = 'accounts.adapter.CustomSocialAccountAdapter'
+
+
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'  # بعد تسجيل الخروج، يعيد التوجيه إلى صفحة تسجيل الدخول
+AUTHENTICATION_BACKENDS = (
+    'django.contrib.auth.backends.ModelBackend',
+    'allauth.account.auth_backends.AuthenticationBackend',
+    
+)
+ACCOUNT_SIGNUP_REDIRECT_URL = '/'
+ACCOUNT_SIGNUP_FIELDS = ['email', 'username*', 'password1*', 'password2*']
 

@@ -6,18 +6,21 @@ from django.conf.urls.i18n import set_language
 from django.contrib.sitemaps.views import sitemap
 from .sitemaps import StaticViewSitemap  # استيراد الـ sitemap
 from home.views import robots_txt
+from django.shortcuts import redirect
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
+
     # المصادقة عبر allauth و Django auth
     path('accounts/', include('allauth.urls')),
+    path('accounts/', include('accounts.urls', namespace='accounts')),
     path('accounts/', include('django.contrib.auth.urls')),
     path('i18n/setlang/', set_language, name='set_language'),
 
     
-    # تأكد من عدم تكرار هذا السطر
-    path('accounts/', include('accounts.urls', namespace='accounts')),
 
     # باقي التطبيقات
     path('about/', include('about.urls', namespace='about')),
