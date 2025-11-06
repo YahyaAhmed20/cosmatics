@@ -146,17 +146,18 @@ WSGI_APPLICATION = 'project.wsgi.application'
 #     }
 # }
 
+import os
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'railway',
-        'USER': 'postgres',
-        'PASSWORD': 'bTxEpqJiOlremgUOixzcTWKtURWUlYnm',
-        'HOST': 'turntable.proxy.rlwy.net',
-        'PORT': '34990',
+        'NAME': os.environ.get('PGDATABASE', 'railway'),
+        'USER': os.environ.get('PGUSER', 'postgres'),
+        'PASSWORD': os.environ.get('PGPASSWORD', ''),
+        'HOST': os.environ.get('PGHOST', 'localhost'),
+        'PORT': os.environ.get('PGPORT', '5432'),
     }
 }
-
 
 
 # DATABASES = {
