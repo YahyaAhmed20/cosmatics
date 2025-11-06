@@ -7,6 +7,7 @@ from django.contrib.sitemaps.views import sitemap
 from .sitemaps import StaticViewSitemap  # استيراد الـ sitemap
 from home.views import robots_txt
 from django.shortcuts import redirect
+from django.views.generic import TemplateView
 
 
 
@@ -28,6 +29,8 @@ urlpatterns = [
     path('contact-us/', include('contact.urls', namespace='contact')),
     path('', include('home.urls', namespace='home')),
     
+    path('googleb7c44eff2d1899d9.html', TemplateView.as_view(template_name='googleb7c44eff2d1899d9.html', content_type='text/html')),
+
     
     path('sitemap.xml', sitemap, {'sitemaps': {'static': StaticViewSitemap}}, name='django.contrib.sitemaps.views.sitemap'),
     # Robots.txt
