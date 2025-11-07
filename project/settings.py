@@ -159,16 +159,6 @@ DATABASES = {
     }
 }
 
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.postgresql',
-#         'NAME': 'railway',
-#         'USER': 'postgres',
-#         'PASSWORD': 'KlmXIPcESmUdWNLyxpkdWsdExamuppfx',
-#         'HOST': 'tramway.proxy.rlwy.net',
-#         'PORT': '13731',
-#     }
-# }
 
 # DATABASES = {
 #     'default': {
@@ -283,7 +273,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 # شيلها عشان تشغل gmail علي python
-ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
+# ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http'
 # ,
 #         'SCOPE': ['profile', 'email'],
 #         'AUTH_PARAMS': {'access_type': 'online'},
