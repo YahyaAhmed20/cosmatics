@@ -151,14 +151,24 @@ import os
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.environ.get('PGDATABASE', 'railway'),
-        'USER': os.environ.get('PGUSER', 'postgres'),
-        'PASSWORD': os.environ.get('PGPASSWORD', ''),
-        'HOST': os.environ.get('PGHOST', 'localhost'),
-        'PORT': os.environ.get('PGPORT', '5432'),
+        'NAME': 'railway',
+        'USER': 'postgres',
+        'PASSWORD': 'KlmXIPcESmUdWNLyxpkdWsdExamuppfx',
+        'HOST': 'tramway.proxy.rlwy.net',
+        'PORT': '13731',
     }
 }
 
+# DATABASES = {
+#     'default': {
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'railway',
+#         'USER': 'postgres',
+#         'PASSWORD': 'KlmXIPcESmUdWNLyxpkdWsdExamuppfx',
+#         'HOST': 'tramway.proxy.rlwy.net',
+#         'PORT': '13731',
+#     }
+# }
 
 # DATABASES = {
 #     'default': {
