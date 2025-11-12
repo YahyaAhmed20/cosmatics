@@ -4,7 +4,7 @@ from django.urls import reverse
 class StaticViewSitemap(Sitemap):
     changefreq = "monthly"
     priority = 0.8
-    protocol = 'https'  # HTTPS
+    # protocol = 'https'  # HTTPS
 
     def items(self):
         return [
