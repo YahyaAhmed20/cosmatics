@@ -2,6 +2,7 @@
 from about.models import TeamMember
 from django.db import models
 from django.contrib.auth.models import User
+from cloudinary.models import CloudinaryField
 
 from home.models import Service
 
@@ -10,7 +11,7 @@ from django.utils.crypto import get_random_string
 class Category(models.Model):
     name = models.CharField(max_length=100)
     slug = models.SlugField(unique=True, blank=True,null=True, help_text="Auto-generated slug for URLs")
-    image = models.ImageField(upload_to='category_images/', verbose_name="صورة القسم")
+    image = CloudinaryField(verbose_name="صورة القسم")
 
     class Meta:
         verbose_name_plural = "Categories"

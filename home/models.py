@@ -84,12 +84,12 @@ class WhyChooseUsItem(models.Model):
         verbose_name = "عنصر لماذا تختارنا"
         verbose_name_plural = "عناصر لماذا تختارنا"
         
-        
+   
 class Service(models.Model):
     name = models.CharField(max_length=255, verbose_name="اسم الخدمة")
     price = models.DecimalField(max_digits=10, decimal_places=2, verbose_name="السعر")
     description = models.TextField(verbose_name="الوصف", default="")
-    icon = models.ImageField(upload_to='service_icons/', verbose_name="الأيقونة")
+    icon = CloudinaryField(verbose_name="الأيقونة")
     is_active = models.BooleanField(default=True, verbose_name="نشط؟")
 
     slug = models.SlugField(unique=True, blank=True, null=True, help_text="Auto-generated slug for URLs")
@@ -130,11 +130,14 @@ class Service(models.Model):
         super().save(*args, **kwargs)
         
         
+        
+
+        
 class DiscountOffer(models.Model):
     discount_percentage = models.PositiveIntegerField(verbose_name="نسبة الخصم (%)")
     title = models.CharField(max_length=255, verbose_name="العنوان")
     description = models.TextField(verbose_name="الوصف")
-    image = models.ImageField(upload_to='discount_offers/', verbose_name="الصورة")
+    image = CloudinaryField(verbose_name="الصورة")
     is_active = models.BooleanField(default=True, verbose_name="نشط؟")
 
     def __str__(self):
