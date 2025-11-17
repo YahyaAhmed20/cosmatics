@@ -11,7 +11,8 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 # import paypalrestsdk
 # import pyrebase
-
+import cloudinary
+from decouple import config
 from pathlib import Path
 import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -347,3 +348,13 @@ AUTHENTICATION_BACKENDS = (
 ACCOUNT_SIGNUP_REDIRECT_URL = '/'
 ACCOUNT_SIGNUP_FIELDS = ['email', 'username*', 'password1*', 'password2*']
 
+
+cloudinary.config(
+    cloud_name="dxmzxtbdg",          # ده اللي بعد @
+    api_key="562512275641974",
+    api_secret="_qRjrAzI2zrhXwbMdrzqhKlNg-I",
+    secure=True
+)
+
+
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'

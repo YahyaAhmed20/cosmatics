@@ -3,11 +3,13 @@ from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils.text import slugify
 from django.utils.crypto import get_random_string
+from cloudinary.models import CloudinaryField
+
 class Slide(models.Model):
     title = models.CharField(max_length=255, verbose_name=_("Title"))
     subtitle = models.CharField(max_length=255, verbose_name=_("Subtitle"))
     description = models.TextField(verbose_name=_("Description"))
-    image = models.ImageField(upload_to='slider_images/', verbose_name=_("Image"))
+    image = CloudinaryField(verbose_name="Image")
     is_active = models.BooleanField(default=True, verbose_name=_("Is Active?"))
 
     def __str__(self):
