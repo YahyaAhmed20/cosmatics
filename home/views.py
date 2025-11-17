@@ -1,7 +1,7 @@
 from django.shortcuts import render,get_object_or_404,redirect
 from .models import Slide
 from .models import DiscountOffer
-from services.models import SpecialService,Booking  # استيراد النموذج SpecialService
+from services.models import SpecialService  # استيراد النموذج SpecialService
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from .models import WhyChooseUs,Service
@@ -20,7 +20,7 @@ def home(request):
     # Fetch only the first active WhyChooseUs record
     why_choose_us = WhyChooseUs.objects.filter(is_active=True).first()
 
-    service = Service.objects.filter(is_active=True)[:3]
+    service = Service.objects.filter(is_active=True)[:2]
 
     # الحصول على أول عرض نشط فقط
     try:
@@ -59,39 +59,6 @@ def order_summary(request, service_id):
 
 
 
-
-@login_required
-def my_bookings(request):
-    bookings = Booking.objects.filter(user=request.user, is_paid=True).order_by('-created_at')
-    return render(request, 'services/my_bookings.html', {'bookings': bookings})
-
-
-
-from django.utils.timezone import now
-from datetime import date
-@login_required
-def book_service(request, service_slug):
-    service = get_object_or_404(SpecialService, slug=service_slug)
-
-    if request.method == "POST":
-        name = request.POST.get("name")
-        phone = request.POST.get("phone")
-        appointment_date = request.POST.get("date")
-
-        Booking.objects.create(
-            user=request.user if request.user.is_authenticated else None,
-            service=service,
-            name=name,
-            phone=phone,
-            appointment_date=appointment_date
-        )
-
-        return render(request, 'services/booking_done.html', {"service": service})
-
-    return render(request, "services/book_service.html", {
-        "service": service,
-        "today": date.today().isoformat()
-    })
 
 
 def robots_txt(request):
