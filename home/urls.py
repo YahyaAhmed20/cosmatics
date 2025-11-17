@@ -12,5 +12,7 @@ urlpatterns = [
  
 
     path('order-summary/<int:service_id>/', views.order_summary, name='order_summary'),
-    
+ 
+     path('book/<slug:service_slug>/', views.book_service, name='book_service'),
+   
 ]
