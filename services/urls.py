@@ -24,6 +24,7 @@ urlpatterns = [
     
     path('stripe/webhook/', views.stripe_webhook, name='stripe_webhook'),
 
+    path('book/<slug:service_slug>/', views.book_service, name='book_service'),
 
    
 

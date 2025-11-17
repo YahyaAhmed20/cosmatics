@@ -192,3 +192,31 @@ def payment_success(request):
 def my_bookings(request):
     bookings = Booking.objects.filter(user=request.user, is_paid=True).order_by('-created_at')
     return render(request, 'services/my_bookings.html', {'bookings': bookings})
+
+
+
+from django.utils.timezone import now
+from datetime import date
+@login_required
+def book_service(request, service_slug):
+    service = get_object_or_404(SpecialService, slug=service_slug)
+
+    if request.method == "POST":
+        name = request.POST.get("name")
+        phone = request.POST.get("phone")
+        appointment_date = request.POST.get("date")
+
+        Booking.objects.create(
+            user=request.user if request.user.is_authenticated else None,
+            service=service,
+            name=name,
+            phone=phone,
+            appointment_date=appointment_date
+        )
+
+        return render(request, 'services/booking_done.html', {"service": service})
+
+    return render(request, "services/book_service.html", {
+        "service": service,
+        "today": date.today().isoformat()
+    })

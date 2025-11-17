@@ -67,6 +67,8 @@ class SpecialService(Service):
 class Booking(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     service = models.ForeignKey(Service, on_delete=models.CASCADE)
+    name = models.CharField(max_length=150)
+    phone = models.CharField(max_length=50)
     created_at = models.DateTimeField(auto_now_add=True)
     is_paid = models.BooleanField(default=False)
     appointment_date = models.DateField(null=True, blank=True)  # العميل يحددها بعد الدفع

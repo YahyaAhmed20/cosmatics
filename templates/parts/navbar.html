@@ -74,9 +74,9 @@
 
                             <i class="fas fa-user me-2"></i>{% trans 'Profile' %}
                         </a></li>
-                        <li><a class="dropdown-item" href="{% url 'services:my_bookings' %}">
+                        {% comment %} <li><a class="dropdown-item" href="{% url 'services:my_bookings' %}">
                             <i class="fas fa-calendar-check me-2"></i>{% trans 'My Bookings' %}
-                        </a></li>
+                        </a></li> {% endcomment %}
                         <li>
                             <form method="post" action="{% url 'account_logout' %}" class="d-inline">
                                 {% csrf_token %}
@@ -141,9 +141,9 @@
                     <a href="{% url 'accounts:profile' %}" class="btn btn-primary d-block mb-2">
                         <i class="fas fa-user me-2"></i>{% trans 'Profile' %}
                     </a>
-                    <a href="{% url 'services:my_bookings' %}" class="btn btn-primary d-block mb-2">
+                    {% comment %} <a href="{% url 'services:my_bookings' %}" class="btn btn-primary d-block mb-2">
                         <i class="fas fa-calendar-check me-2"></i>{% trans 'My Bookings' %}
-                    </a>
+                    </a> {% endcomment %}
 
                
                     <form method="post" action="{% url 'account_logout' %}">
