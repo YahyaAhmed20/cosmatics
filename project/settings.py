@@ -154,9 +154,9 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'railway',
         'USER': 'postgres',
-        'PASSWORD': 'KlmXIPcESmUdWNLyxpkdWsdExamuppfx',
-        'HOST': 'tramway.proxy.rlwy.net',
-        'PORT': '13731',
+        'PASSWORD': 'bTxEpqJiOlremgUOixzcTWKtURWUlYnm',
+        'HOST': 'turntable.proxy.rlwy.net',
+        'PORT': '34990',
     }
 }
 
