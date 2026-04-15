@@ -149,24 +149,24 @@ WSGI_APPLICATION = 'project.wsgi.application'
 
 import os
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'railway',
-        'USER': 'postgres',
-        'PASSWORD': 'bTxEpqJiOlremgUOixzcTWKtURWUlYnm',
-        'HOST': 'turntable.proxy.rlwy.net',
-        'PORT': '34990',
-    }
-}
-
-
 # DATABASES = {
 #     'default': {
-#         'ENGINE': 'django.db.backends.sqlite3',
-#         'NAME': BASE_DIR / 'db.sqlite3',
+#         'ENGINE': 'django.db.backends.postgresql',
+#         'NAME': 'railway',
+#         'USER': 'postgres',
+#         'PASSWORD': 'bTxEpqJiOlremgUOixzcTWKtURWUlYnm',
+#         'HOST': 'turntable.proxy.rlwy.net',
+#         'PORT': '34990',
 #     }
 # }
+
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
 
 
 
@@ -302,7 +302,7 @@ SITE_ID = 1
 # STRIPE_SECRET_KEY = 'sk_test_51RM8vxHJYJJUXKllbcgdG2GEZZ8UD1vgOzmHF6Cq3qTUbt8eEDNiDdY25a6pM3jY9PvpaOYVbiEhzPVSaFKtVM7q00M6w8WyQ4'
 
 # العملة الأساسية
-BASE_CURRENCY = 'ILS'  # شيكل إسرائيلي
+BASE_CURRENCY = 'usd'  # شيكل إسرائيلي
 STRIPE_PUBLIC_KEY = 'pk_test_51RM8vYHY0XhBaODWYkLnJyXppkWg45W0BkH47tC5JM6J0URyICXESepx5JBw17LetM6jtjUd4fPDXCmttRNtiX7N00QgSp8pR8'
 STRIPE_SECRET_KEY = 'sk_test_51RM8vYHY0XhBaODWKDDsBdVeXfU9fFPM6uAlFnhZ5WL9hYWSRHAR8xcyH77hJbTfBzy9IYiQBO205CtPnobF21Sd00Ce8OkaRW'
 STRIPE_WEBHOOK_SECRET ='whsec_f4yt5cUDfeyecFDSzWLFxHBt38DT5DS9'
@@ -316,6 +316,10 @@ STRIPE_WEBHOOK_SECRET ='whsec_f4yt5cUDfeyecFDSzWLFxHBt38DT5DS9'
 
 CELERY_BROKER_URL = os.environ.get('REDIS_URL')
 CELERY_RESULT_BACKEND = os.environ.get('REDIS_URL')
+
+# CELERY_BROKER_URL = 'redis://localhost:6379/0'
+# CELERY_RESULT_BACKEND = 'redis://localhost:6379/0'
+
 
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'

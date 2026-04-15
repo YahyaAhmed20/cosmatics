@@ -1,35 +1,21 @@
 {% extends "base.html" %}
-{% load static %}
 {% load i18n %}
 
 {% block body %}
 <div class="container py-5">
     <div class="text-center mb-5">
-        <h2 class="display-6 fw-bold text-primary">{% trans "Complete Your Payment" %}</h2>
+        <h2 class="fw-bold text-primary">{% trans "Complete Your Payment" %}</h2>
         <p class="text-muted">{% trans "Secure checkout with Stripe" %}</p>
     </div>
 
     <div class="row justify-content-center">
         <div class="col-md-6">
-            <div class="card shadow-sm border-0">
+            <div class="card shadow border-0">
                 <div class="card-body p-4">
-                    <form id="payment-form" method="POST">
-                        {% csrf_token %}
-                        <input type="hidden" id="client-secret-input">
-                        <input type="hidden" id="currency-value" value="USD">
-
+                    <form id="payment-form">
                         <div class="mb-3">
-                            <label for="amount" class="form-label">{% trans "Amount (ILS)" %}</label>
-                            <input type="number" step="0.01" class="form-control" value="{{ total_price }}" readonly>
-                        </div>
-
-                        <div class="mb-3">
-                            <label>{% trans "Select Currency" %}</label>
-                            <select class="form-select" id="currency-select">
-                                <option value="USD">USD</option>
-                                <option value="EUR">EUR</option>
-                                <option value="GBP">GBP</option>
-                            </select>
+                            <label class="form-label">{% trans "Amount (USD)" %}</label>
+                            <input type="text" class="form-control" value="{{ total_price }}" readonly>
                         </div>
 
                         <div class="mb-3">
@@ -37,7 +23,7 @@
                             <div id="card-element" class="form-control"></div>
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100 mt-3" id="submit-button">
+                        <button id="submit" class="btn btn-success w-100 mt-3">
                             {% trans "Pay Now" %}
                         </button>
                     </form>
@@ -47,85 +33,54 @@
     </div>
 </div>
 
-<!-- Stripe JS -->
 <script src="https://js.stripe.com/v3/"></script>
-<!-- SweetAlert2 -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-<!-- ترجمة الرسائل -->
-<script>
-    const paymentSuccessTitle = "{% trans 'Success' %}";
-    const paymentSuccessText = "{% trans 'Payment successful!' %}";
-    const paymentErrorTitle = "{% trans 'Error' %}";
-</script>
 
 <script>
     const stripe = Stripe("{{ STRIPE_PUBLIC_KEY }}");
     const elements = stripe.elements();
-    const cardElement = elements.create('card');
-    cardElement.mount('#card-element');
+    const card = elements.create("card");
+    card.mount("#card-element");
 
-    let selectedCurrency = "USD";
+    let clientSecret = null;
 
-    document.getElementById('currency-select').addEventListener('change', function () {
-        selectedCurrency = this.value;
-        document.getElementById('currency-value').value = selectedCurrency;
-        createPaymentIntent();
-    });
-
-    async function createPaymentIntent() {
+    async function initPayment() {
         const response = await fetch("{% url 'services:create_payment_intent' %}", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded",
-                "X-CSRFToken": "{{ csrf_token }}"
-            },
-            body: new URLSearchParams({
-                'currency': selectedCurrency
-            })
+            method: "POST"
         });
-
         const data = await response.json();
+
         if (data.clientSecret) {
-            document.getElementById('client-secret-input').value = data.clientSecret;
+            clientSecret = data.clientSecret;
         } else {
-            Swal.fire(paymentErrorTitle, data.error, "error");
+            Swal.fire("Error", data.error, "error");
         }
     }
 
-    // Create payment intent initially
-    createPaymentIntent();
+    initPayment();
 
-    document.getElementById('payment-form').addEventListener('submit', async function (e) {
+    document.getElementById("payment-form").addEventListener("submit", async (e) => {
         e.preventDefault();
-        const clientSecret = document.getElementById('client-secret-input').value;
 
-        const { paymentIntent, error } = await stripe.confirmCardPayment(clientSecret, {
-            payment_method: {
-                card: cardElement
+        const { error, paymentIntent } = await stripe.confirmCardPayment(
+            clientSecret,
+            {
+                payment_method: {
+                    card: card
+                }
             }
-        });
+        );
 
         if (error) {
-            Swal.fire(paymentErrorTitle, error.message, "error");
-        } else if (paymentIntent.status === 'succeeded') {
-            // Notify backend to save transaction
-            await fetch("{% url 'services:payment_success' %}", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/x-www-form-urlencoded",
-                    "X-CSRFToken": "{{ csrf_token }}"
-                },
-                body: new URLSearchParams({
-                    'payment_intent_id': paymentIntent.id,
-                    'amount': (paymentIntent.amount / 100).toFixed(2),
-                    'currency': paymentIntent.currency
-                })
-            });
+            Swal.fire("Error", error.message, "error");
+            return;
+        }
 
-            Swal.fire(paymentSuccessTitle, paymentSuccessText, "success").then(() => {
-                window.location.href = "{% url 'services:payment_success' %}";
-            });
+        if (paymentIntent.status === "succeeded") {
+            Swal.fire("Success", "Payment successful!", "success")
+                .then(() => {
+                    window.location.href = "{% url 'services:payment_success' %}";
+                });
         }
     });
 </script>

@@ -55,3 +55,35 @@ def profile_edit(request):
 def logout_view(request):
     logout(request)
     return redirect('login')  # تأكد أن 'login' هو اسم الـ URL لصفحة تسجيل الدخول
+
+
+
+
+
+# celery 
+# from .tasks import send_welcome_email_task
+
+# def signup(request):
+#     if request.method == 'POST':
+#         form = SignupForm(request.POST)
+
+#         if form.is_valid():
+
+#             user = form.save()
+
+#             username = form.cleaned_data['username']
+#             password = form.cleaned_data['password1']
+
+#             # Celery task
+#             send_welcome_email_task.delay(user.email, username)
+
+#             user = authenticate(request, username=username, password=password)
+
+#             if user is not None:
+#                 login(request, user)
+#                 return redirect('accounts:profile_edit')
+
+#     else:
+#         form = SignupForm()
+
+#     return render(request, 'registration/signup.html', {'form': form})

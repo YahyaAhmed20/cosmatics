@@ -20,7 +20,7 @@ urlpatterns = [
     path('order-summary/<slug:service_slug>/', views.order_summary, name='order_summary'),
     path('payment/', views.payment, name='payment'),
     path('create-payment-intent/', views.create_payment_intent, name='create_payment_intent'),
-    path('payment-success/', views.payment_success, name='payment_success'),
+    path('payment-success/', views.payment_success_page, name='payment_success'),
     
     path('stripe/webhook/', views.stripe_webhook, name='stripe_webhook'),
 
