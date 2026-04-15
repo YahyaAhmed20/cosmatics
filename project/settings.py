@@ -39,7 +39,6 @@ ALLOWED_HOSTS = [
     "www.natour.clinic",
     'natour.clinic',
 ]
-# ALLOWED_HOSTS = ['.vercel.app', '127.0.0.1', 'localhost']
 CSRF_TRUSTED_ORIGINS = [
     "https://cosmatics-production.up.railway.app",
     "https://www.natour.clinic",
