@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-be6-00md05vx(pj7h2*%zgx0n3g%pz^(+k&2cz1m!p9quo)78j'
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 # Debug
 
 # ALLOWED_HOSTS = ["*"]
@@ -362,3 +362,11 @@ cloudinary.config(
 
 
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
+
+PAYMOB_API_KEY = "ZXlKaGJHY2lPaUpJVXpVeE1pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SmpiR0Z6Y3lJNklrMWxjbU5vWVc1MElpd2ljSEp2Wm1sc1pWOXdheUk2TVRFeU56QTBNeXdpYm1GdFpTSTZJbWx1YVhScFlXd2lmUS4yaEtVcnI3S2I0OEVkNEtXanlNZjRMMTNLaFZ0em51Q3BmMjlYRENGSmFrZXNGcXpyNDFOSHVRNkMxZW9GQ2puZmxBZDNMTVg3WDYyXzVmUGJCS3VzZw=="
+
+# دول لسه هنجيبهم
+PAYMOB_INTEGRATION_ID_CARD = "5489313"
+PAYMOB_INTEGRATION_ID_WALLET = ""
+PAYMOB_IFRAME_ID = "1001988"

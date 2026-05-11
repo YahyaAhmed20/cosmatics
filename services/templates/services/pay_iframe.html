@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block body %}
+
+<div class="container py-5">
+
+    <div class="text-center">
+
+        <h2 class="mb-4">
+            جاري إتمام عملية الدفع...
+        </h2>
+
+        <iframe
+            src="{{ iframe_url }}"
+            width="100%"
+            height="700"
+            frameborder="0">
+        </iframe>
+
+    </div>
+
+</div>
+
+<script>
+
+setInterval(function () {
+
+    fetch(
+        "/services/payment-status/{{ payment.id }}/"
+    )
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        if (data.status === "success") {
+
+            window.location.href =
+            "/services/payment/success/";
+
+        }
+
+        if (data.status === "failed") {
+
+            window.location.href =
+            "/services/payment/result/?success=false";
+
+        }
+
+    });
+
+}, 3000);
+
+</script>
+
+{% endblock %}

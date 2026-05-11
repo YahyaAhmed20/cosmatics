@@ -2,86 +2,314 @@
 {% load i18n %}
 
 {% block body %}
+
 <div class="container py-5">
+
+    <!-- Header -->
     <div class="text-center mb-5">
-        <h2 class="fw-bold text-primary">{% trans "Complete Your Payment" %}</h2>
-        <p class="text-muted">{% trans "Secure checkout with Stripe" %}</p>
+
+        <h2 class="fw-bold text-primary">
+            {% trans "Complete Your Payment" %}
+        </h2>
+
+        <p class="text-muted">
+            {% trans "Secure checkout with Stripe & Paymob" %}
+        </p>
+
     </div>
 
-    <div class="row justify-content-center">
-        <div class="col-md-6">
+    <div class="row justify-content-center g-4">
+
+        <!-- Payment Methods -->
+        <div class="col-lg-7">
+
             <div class="card shadow border-0">
                 <div class="card-body p-4">
+
+                    <!-- Stripe -->
+                    <h4 class="mb-4">
+                        💳 الدفع بالفيزا / ماستر كارد
+                    </h4>
+
                     <form id="payment-form">
+
                         <div class="mb-3">
-                            <label class="form-label">{% trans "Amount (USD)" %}</label>
-                            <input type="text" class="form-control" value="{{ total_price }}" readonly>
+
+                            <label class="form-label">
+                                {% trans "Amount (USD)" %}
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control"
+                                value="$ {{ total_price }}"
+                                readonly>
+
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">{% trans "Card Information" %}</label>
-                            <div id="card-element" class="form-control"></div>
+
+                            <label class="form-label">
+                                {% trans "Card Information" %}
+                            </label>
+
+                            <div id="card-element"
+                                 class="form-control p-3">
+                            </div>
+
                         </div>
 
-                        <button id="submit" class="btn btn-success w-100 mt-3">
-                            {% trans "Pay Now" %}
+                        <button id="submit"
+                                class="btn btn-dark w-100 mt-3">
+
+                            {% trans "Pay with Card" %}
+
                         </button>
+
                     </form>
+
+                    <!-- Divider -->
+                    <div class="text-center my-4">
+
+                        <hr>
+
+                        <span class="text-muted">
+                            أو
+                        </span>
+
+                    </div>
+
+                    <!-- Vodafone Cash -->
+                    <div>
+
+                        <h4 class="mb-3">
+                            📱 الدفع بفودافون كاش
+                        </h4>
+
+                        <form method="post"
+                              action="{% url 'services:pay_vodafone' service.id %}">
+
+                            {% csrf_token %}
+
+                            <input
+                                type="text"
+                                name="phone"
+                                placeholder="رقم فودافون كاش"
+                                class="form-control mb-3"
+                                required>
+
+                            <button class="btn btn-success w-100">
+
+                                الدفع بفودافون كاش
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Divider -->
+                    <div class="text-center my-4">
+
+                        <hr>
+
+                        <span class="text-muted">
+                            أو
+                        </span>
+
+                    </div>
+
+                    <!-- Paymob Card -->
+                    <div>
+
+                        <h4 class="mb-3">
+                            🏦 Paymob Card
+                        </h4>
+
+                        <a href="{% url 'services:pay_card' service.id %}"
+                           class="btn btn-primary w-100">
+
+                            الدفع عبر Paymob
+
+                        </a>
+
+                    </div>
+
                 </div>
             </div>
+
         </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+
+            <div class="sticky-top"
+                 style="top: 100px;">
+
+                <div class="bg-primary text-white p-4 rounded shadow">
+
+                    <h3 class="mb-4">
+                        تفاصيل الخدمة
+                    </h3>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>
+                            الخدمة:
+                        </span>
+
+                        <strong>
+                            {{ service.name }}
+                        </strong>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>
+                            السعر:
+                        </span>
+
+                        <strong class="h4">
+                            $ {{ service.price }}
+                        </strong>
+
+                    </div>
+
+                    <hr class="bg-white">
+
+                    <div class="mt-3">
+
+                        <small>
+                            الدفع مؤمن بالكامل عبر
+                            Stripe و Paymob
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
+
 </div>
 
+<!-- Stripe -->
 <script src="https://js.stripe.com/v3/"></script>
+
+<!-- SweetAlert -->
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 <script>
-    const stripe = Stripe("{{ STRIPE_PUBLIC_KEY }}");
+
+    const stripe = Stripe(
+        "{{ STRIPE_PUBLIC_KEY }}"
+    );
+
     const elements = stripe.elements();
-    const card = elements.create("card");
-    card.mount("#card-element");
+
+    const card = elements.create(
+        "card"
+    );
+
+    card.mount(
+        "#card-element"
+    );
 
     let clientSecret = null;
 
     async function initPayment() {
-        const response = await fetch("{% url 'services:create_payment_intent' %}", {
-            method: "POST"
-        });
+
+       const response = await fetch(
+    "{% url 'services:create_payment_intent' %}",
+    {
+        method: "POST",
+
+        headers: {
+            "X-CSRFToken": "{{ csrf_token }}"
+        }
+    }
+);
+
         const data = await response.json();
 
         if (data.clientSecret) {
+
             clientSecret = data.clientSecret;
+
         } else {
-            Swal.fire("Error", data.error, "error");
+
+            Swal.fire(
+                "Error",
+                data.error,
+                "error"
+            );
+
         }
     }
 
     initPayment();
 
-    document.getElementById("payment-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
+    document
+        .getElementById("payment-form")
 
-        const { error, paymentIntent } = await stripe.confirmCardPayment(
-            clientSecret,
-            {
-                payment_method: {
-                    card: card
+        .addEventListener(
+            "submit",
+
+            async (e) => {
+
+                e.preventDefault();
+
+                const {
+                    error,
+                    paymentIntent
+
+                } = await stripe.confirmCardPayment(
+
+                    clientSecret,
+
+                    {
+                        payment_method: {
+                            card: card
+                        }
+                    }
+                );
+
+                if (error) {
+
+                    Swal.fire(
+                        "Error",
+                        error.message,
+                        "error"
+                    );
+
+                    return;
+                }
+
+                if (
+                    paymentIntent.status ===
+                    "succeeded"
+                ) {
+
+                    Swal.fire(
+                        "Success",
+                        "Payment successful!",
+                        "success"
+                    )
+
+                    .then(() => {
+
+                        window.location.href =
+                        "{% url 'services:payment_success' %}";
+
+                    });
                 }
             }
         );
 
-        if (error) {
-            Swal.fire("Error", error.message, "error");
-            return;
-        }
-
-        if (paymentIntent.status === "succeeded") {
-            Swal.fire("Success", "Payment successful!", "success")
-                .then(() => {
-                    window.location.href = "{% url 'services:payment_success' %}";
-                });
-        }
-    });
 </script>
+
 {% endblock %}

@@ -66,7 +66,10 @@ class SpecialService(Service):
 
 class Booking(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    service = models.ForeignKey(Service, on_delete=models.CASCADE)
+    service = models.ForeignKey(
+    SpecialService,
+    on_delete=models.CASCADE
+)
     name = models.CharField(max_length=150)
     phone = models.CharField(max_length=50)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -78,20 +81,48 @@ class Booking(models.Model):
     
     
 class Payment(models.Model):
-    
+
     user = models.ForeignKey(
-        User, 
-        on_delete=models.SET_NULL, 
-        null=True, 
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
         blank=True
     )
-    amount_usd = models.DecimalField(max_digits=10, decimal_places=2)
-    amount_ils = models.DecimalField(max_digits=10, decimal_places=2)
-    transaction_id = models.CharField(max_length=100)
-    status = models.CharField(max_length=50)
-    created_at = models.DateTimeField(auto_now_add=True)
+
+    service = models.ForeignKey(
+        SpecialService,
+        on_delete=models.CASCADE,
+        null=True,
+        blank=True
+    )
+
+    amount_usd = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    amount_ils = models.DecimalField(
+        max_digits=10,
+        decimal_places=2
+    )
+
+    transaction_id = models.CharField(
+        max_length=100,
+        null=True,
+        blank=True
+    )
+
+    status = models.CharField(
+        max_length=50
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
 
     def __str__(self):
-        return f"Payment {self.transaction_id} - {self.user.username if self.user else 'Guest'}"
-    
-    
+
+        return (
+            f"Payment {self.transaction_id} - "
+            f"{self.user.username if self.user else 'Guest'}"
+        )

@@ -7,7 +7,7 @@ from django.contrib.sitemaps.views import sitemap
 from .sitemaps import StaticViewSitemap  # استيراد الـ sitemap
 from home.views import robots_txt
 from django.shortcuts import redirect
-
+from services import views as service_views
 
 
 urlpatterns = [
@@ -33,7 +33,10 @@ urlpatterns = [
     path('sitemap.xml', sitemap, {'sitemaps': {'static': StaticViewSitemap}}, name='django.contrib.sitemaps.views.sitemap'),
     # Robots.txt
     path('robots.txt', robots_txt, name='robots'),
-    
+    path(
+    'payment/result/',
+    service_views.payment_result
+),
     
 ]
 
