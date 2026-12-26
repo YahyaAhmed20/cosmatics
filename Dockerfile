@@ -1,5 +1,5 @@
 # Start Docker Kernel To Python
-FROM python:3.11-slim-bullseye
+FROM python:3.11-slim-bookworm
 
 # Show Python logs immediately
 ENV PYTHONUNBUFFERED=1 \
